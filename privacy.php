@@ -73,7 +73,7 @@ $version = (string) (app_config('policy_version') ?? 'unversioned');
       <li><strong><?= e(brand('company')) ?></strong> is your employer and the <em>responsible party</em>. It decides that this training happens and why.</li>
       <li><strong>Centenary Networks (Pty) Ltd</strong> runs the academy and this website on <?= e(brand('company_short')) ?>'s behalf, which makes it an <em>operator</em>. Centenary is also an accredited Skills Development Provider, and in that role it keeps the learner records the Quality Council for Trades and Occupations (QCTO) requires it to keep.</li>
     </ul>
-    <p class="legal-tbc"><strong>To confirm:</strong> the name and contact details of the Information Officer appointed by <?= e(brand('company_short')) ?>, and confirmation that Centenary Networks' Information Officer is registered with the Information Regulator.</p>
+    <?php /* STILL TO CONFIRM (taken off the public page 1 Dec 2026, Sibusiso: no placeholders on the academies): the name and contact details of the Information Officer appointed by the company, and confirmation that Centenary Networks' Information Officer is registered with the Information Regulator. */ ?>
 
     <h3>What we collect</h3>
     <p>When you register your interest in a course, we collect only what is on the form: your name, work email address, and — if you choose to give them — your contact number, employee number, department, line manager's name, the course you are interested in, and anything you write in the message box.</p>
@@ -130,7 +130,7 @@ $version = (string) (app_config('policy_version') ?? 'unversioned');
     <p>If you register your interest and do not go on to enrol, we delete your registration <strong>twelve months</strong> after you sent it. That is long enough to cover the next intake and the one after it.</p>
     <p>If you do enrol in an accredited qualification, your learner record — your account, your enrolment, the progress recorded against it, and any self-check quiz attempts — has to be kept for as long as the QCTO requires. A qualification that cannot be evidenced is a qualification you cannot prove you hold. That period is longer, and it is not something we can shorten at your request.</p>
     <p>You can clear your own recorded progress at any time from the progress report page. Doing so deletes those ticks and does not keep a copy.</p>
-    <p class="legal-tbc"><strong>To confirm:</strong> the exact retention period required by the QCTO for learner and assessment records.</p>
+    <?php /* STILL TO CONFIRM (taken off the public page 1 Dec 2026, Sibusiso: no placeholders on the academies): the exact retention period required by the QCTO for learner and assessment records. */ ?>
 
     <h3>What you can ask us to do</h3>
     <p>Under POPIA you may ask us to:</p>

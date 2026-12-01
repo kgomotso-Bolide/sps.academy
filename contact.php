@@ -184,7 +184,7 @@ function old(array $old, string $field): string
   </div>
 </section>
 
-<?php chrome_footer('site', ['employees' => true, 'extra' => 'Our catalogue is a mix: items are non-accredited professional short courses unless explicitly marked as an accredited qualification, and not everything in it is listed on this site yet. RPL outcomes depend on assessment and on the accreditation scope held for each qualification. Videos and downloadable resources shown are placeholders for demonstration.']); ?>
+<?php chrome_footer('site', ['employees' => true, 'extra' => 'Our catalogue is a mix: items are non-accredited professional short courses unless explicitly marked as an accredited qualification, and not everything in it is listed on this site yet. RPL outcomes depend on assessment and on the accreditation scope held for each qualification.']); ?>
 <script src="<?= e(asset('site.js')) ?>"></script>
 <script src="<?= e(asset('profile.js')) ?>"></script>
 <script src="<?= e(asset('assistant.js')) ?>"></script>

@@ -53,7 +53,7 @@
     <div class="sec-head reveal">
       <span class="eyebrow">What you'll learn</span>
       <h2>Skills you'll walk away with</h2>
-      <p id="c-learnnote">Every course pairs short, practical video lessons with a downloadable workbook so you can apply what you learn straight away.</p>
+      <p id="c-learnnote">Every course is built around practical work, so you can apply what you learn straight away.</p>
     </div>
     <ul class="learn reveal" id="c-learn"></ul>
   </div>
@@ -63,8 +63,8 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="eyebrow">Course content</span>
-      <h2 id="c-modtitle">Video lessons &amp; modules</h2>
-      <p id="c-modnote">Click any module to expand it, then play a lesson. Each module includes a downloadable PDF workbook.</p>
+      <h2 id="c-modtitle">Modules &amp; topics</h2>
+      <p id="c-modnote">Click any module to see the topics it covers.</p>
     </div>
     <div class="modules reveal" id="c-modules"></div>
   </div>
@@ -84,9 +84,9 @@
 <section class="section-soft">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow">Downloadable resources</span>
-      <h2>Workbooks &amp; guides you can keep</h2>
-      <p>Every learner gets a set of PDF resources to download, print and refer back to long after the course.</p>
+      <span class="eyebrow">At the end of it</span>
+      <h2>What you come away with</h2>
+      <p>Your study guides and workbooks are in your learner area, module by module, once you are enrolled.</p>
     </div>
     <div class="dgrid reveal">
       <a class="dcard" href="resources/ai-fundamentals-workbook.pdf" download><span class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><span class="ext">PDF</span></span><div class="dmeta"><h4>Course Workbook</h4><p>Exercises &amp; activities for every module.</p><span class="dl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg> Download PDF</span></div></a>
@@ -130,7 +130,7 @@
         <span>Accredited qualifications are delivered in association with Centenary Networks (Pty) Ltd, accredited by the Quality Council for Trades and Occupations (QCTO) as a Skills Development Provider. Accreditation No. 07-QCTO/SDP180526182035, valid 15 May 2026 – 14 May 2031.</span>
       </div>
     </div>
-    <p class="disclaimer">SPS Academy is the in-house training academy of SPS — Sustainable Power Solutions, for SPS employees. Our catalogue is a mix: items are non-accredited professional short courses unless explicitly marked as an accredited qualification, and not everything in it is listed on this site yet. RPL outcomes depend on assessment and on the accreditation scope held for each qualification. Videos and downloadable resources shown are placeholders for demonstration. SPS Academy operates in association with Centenary Networks. © 2026 SPS — Sustainable Power Solutions. All rights reserved.</p>
+    <p class="disclaimer">SPS Academy is the in-house training academy of SPS — Sustainable Power Solutions, for SPS employees. Our catalogue is a mix: items are non-accredited professional short courses unless explicitly marked as an accredited qualification, and not everything in it is listed on this site yet. RPL outcomes depend on assessment and on the accreditation scope held for each qualification. SPS Academy operates in association with Centenary Networks. © 2026 SPS — Sustainable Power Solutions. All rights reserved.</p>
   </div>
 </footer>
 
@@ -539,7 +539,7 @@
        shape; New Venture Creation has one skills programme of six sections. */
     document.getElementById('c-modtitle').textContent=c.partsLabel?c.partsLabel:c.qcto
       ? nMods(c)+" modules across three components"
-      : "Video lessons across "+modules.length+" modules";
+      : "What it covers, in "+modules.length+" modules";
 
     // tags
     const tags=[];
@@ -570,7 +570,8 @@
              ["Modules",nMods(c)+" across 3 components"],
              ["Certified by","External assessment (EISA)"]];
     } else {
-      facts=[["Duration",c.acc?"12 months":"6 weeks"],["Effort",c.acc?"Part-time":"3–4 hrs / week"],["Format","Video + workbooks"],["Lessons",nLessons+" videos"],["Resources","5 PDF downloads"]];
+      /* 1 Dec 2026: only what is true of every course. Duration, weekly effort, video and PDF counts were demo figures. */
+      facts=[["Format",c.mode||"Online or in person"],["Level",c.level||"All levels"],["Modules",String(modules.length)],["Topics",String(nLessons)]];
       if(c.qid)facts.push(["SAQA qualification ID",c.qid]);
       if(c.credits)facts.push(["Credits",c.credits]);
     }
@@ -666,7 +667,14 @@
       '<button class="videobox videoplay" data-src="SAMPLE" data-title="'+ESC(c.title)+' — Introduction" style="background-image:url(\''+img(c.img,900)+'\')">'+
       '<span class="vbadge">Sample preview</span><span class="play">'+PLAY+'</span>'+
       '<span class="vlabel">Watch the course introduction</span></button>';
-    if(locked) stripHeroPlay();   // nothing to play on a course that isn't running
+    /* 1 Dec 2026, Sibusiso: no demo content on any academy. The intro clip, the
+       "video highlights" and the five sample PDFs were stock placeholders, so
+       every course now shows its picture, its outline and its certificate only.
+       Real material is in the learner area once enrolled. */
+    stripHeroPlay();
+    { const w=document.getElementById('c-watch'); if(w) w.remove(); }
+    document.getElementById('c-gallery-sec').hidden=true;
+    document.querySelectorAll('.dgrid a.dcard').forEach(a=>a.remove());
 
     // learn
     /* A course may state its own outcomes. Added 16 Sep 2026 for the Procurement
@@ -697,14 +705,12 @@
       const rows=m.lessons.map(name=>{
         const dur=DUR[li%DUR.length];const src=li<3?'SAMPLE':'';
         flat.push({name:name,dur:dur,src:src});li++;
-        return '<div class="lesson videoplay" data-src="'+src+'" data-title="'+ESC(name)+'">'+
-          '<span class="lp">'+PLAY+'</span><span class="lname">'+ESC(name)+'</span>'+
-          '<span class="lmeta"><span class="ltag">Video</span><span class="ldur">'+dur+'</span></span></div>';
+        return '<div class="lesson"><span class="lp">'+CHECK+'</span><span class="lname">'+ESC(name)+'</span></div>';
       }).join('');
       const mins=m.lessons.length*9;
       return '<div class="module'+(mi===0?' open':'')+'">'+
         '<button class="module-head"><span class="module-num">'+(mi+1)+'</span>'+
-        '<div class="mt"><h4>'+ESC(m.t)+'</h4><div class="meta">'+m.lessons.length+' lessons · ~'+mins+' min · workbook included</div></div>'+CHEV+'</button>'+
+        '<div class="mt"><h4>'+ESC(m.t)+'</h4><div class="meta">'+m.lessons.length+' topics</div></div>'+CHEV+'</button>'+
         '<div class="module-body">'+rows+'</div></div>';
     }).join('');
     document.getElementById('c-modules').innerHTML=c.qcto?qctoHtml(c):(c.steps?stepHtml:modHtml);
