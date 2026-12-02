@@ -42,15 +42,24 @@ if (!brand_has('self_signup')) {
     redirect('contact');
 }
 
-/* The courses a person may put themselves on: see LEARNER_SELF_ENROL_COURSES
+/* The courses a person may put themselves on: see learner_self_enrol_courses()
    in lib/learner.php, which my.php's "Add a course" box uses too. */
-const SIGNUP_COURSES = LEARNER_SELF_ENROL_COURSES;
+$signupCourses = learner_self_enrol_courses();
+
+/* Community sign-up (2 Dec 2026, AI&U): people arrive from the Cricket SA hubs
+   and by word of mouth, not from an employer. With 'signup_community' in
+   lib/brand.php the form asks for a cellphone number, the hub or community they
+   come from and who told them about the academy, instead of an employee number
+   and department. The hub is kept on the account (users.department) and all
+   three go on a registrations row (source "signup"), so Admin > Registrations
+   shows them and exports them to CSV. No schema change. */
+$community = brand_has('signup_community');
 
 /* More than this many accounts from one connection in an hour is a script. */
 const SIGNUP_RATE_LIMIT = 6;
 
 $want = (string) ($_GET['course'] ?? '');
-if (!in_array($want, SIGNUP_COURSES, true)) $want = '';
+if (!in_array($want, $signupCourses, true)) $want = '';
 
 /* Already signed in: there is nothing to create. Send them to their page, and
    to the course they clicked if they clicked one (my.php offers to add it). */
@@ -61,7 +70,8 @@ if ($already !== null) {
 
 $errors = [];
 $old = ['first_name' => '', 'last_name' => '', 'email' => '', 'employee_no' => '',
-        'department' => '', 'courses' => $want !== '' ? [$want] : [], 'consent' => false];
+        'department' => '', 'phone' => '', 'hub' => '', 'referral' => '',
+        'courses' => $want !== '' ? [$want] : [], 'consent' => false];
 
 if (is_post()) {
     $old['first_name']  = post_str('first_name', 80);
@@ -69,9 +79,17 @@ if (is_post()) {
     $old['email']       = strtolower(post_str('email', 190));
     $old['employee_no'] = post_str('employee_no', 40);
     $old['department']  = post_str('department', 120);
+    $old['phone']       = post_str('phone', 40);
+    $old['hub']         = post_str('hub', 120);
+    $old['referral']    = post_str('referral', 160);
+    if ($community) {
+        // The hub is what goes in the department column; there is no employee number.
+        $old['employee_no'] = '';
+        $old['department']  = $old['hub'];
+    }
     $old['consent']     = !empty($_POST['consent']);
     $picked = is_array($_POST['courses'] ?? null) ? $_POST['courses'] : [];
-    $old['courses'] = array_values(array_intersect(SIGNUP_COURSES, array_map('strval', $picked)));
+    $old['courses'] = array_values(array_intersect($signupCourses, array_map('strval', $picked)));
     $pass    = (string) ($_POST['password'] ?? '');
     $confirm = (string) ($_POST['confirm'] ?? '');
 
@@ -105,6 +123,14 @@ if (is_post()) {
         } elseif ($pass !== $confirm) {
             $errors['confirm'] = 'The two passwords do not match.';
         }
+        if ($community) {
+            if ($old['phone'] !== '' && !preg_match('/^[0-9+()\s\-]{6,40}$/', $old['phone'])) {
+                $errors['phone'] = 'That does not look like a phone number.';
+            }
+            if ($old['hub'] === '') {
+                $errors['hub'] = 'Please tell us which hub, school or community you are from.';
+            }
+        }
         if ($old['courses'] === []) $errors['courses'] = 'Please choose at least one course.';
         if (!$old['consent'])       $errors['consent'] = 'Please confirm you have read how we handle your information.';
     }
@@ -135,6 +161,28 @@ if (is_post()) {
                 'granted_at'      => now(),
                 'ip_hash'         => client_ip_hash(),
             ]);
+            if ($community) {
+                $titles = array_map(fn($s) => learner_course_title($s), $old['courses']);
+                db_insert('registrations', [
+                    'tenant_id'    => tenant_id(),
+                    'user_id'      => $uid,
+                    'course_slug'  => count($old['courses']) === 1 ? $old['courses'][0] : null,
+                    'course_title' => mb_substr(implode(', ', $titles), 0, 190),
+                    'full_name'    => mb_substr($old['first_name'] . ' ' . $old['last_name'], 0, 160),
+                    'email'        => $old['email'],
+                    'phone'        => $old['phone'] !== '' ? $old['phone'] : null,
+                    'employee_no'  => null,
+                    'department'   => $old['hub'],
+                    'line_manager' => null,
+                    'message'      => $old['referral'] !== '' ? 'Heard about the academy from: ' . $old['referral'] : null,
+                    'status'       => 'enrolled',
+                    'source'       => 'signup',
+                    'ip_hash'      => client_ip_hash(),
+                    'user_agent'   => mb_substr((string) ($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 255),
+                    'created_at'   => now(),
+                    'purge_after'  => gmdate('Y-m-d', strtotime('+12 months')),
+                ]);
+            }
             $pdo->commit();
         } catch (Throwable $ex) {
             $pdo->rollBack();
@@ -213,7 +261,7 @@ $err = static fn(string $k): string =>
 
         <fieldset class="su-courses<?= isset($errors['courses']) ? ' bad' : '' ?>">
           <legend>Which course do you want to do?</legend>
-          <?php foreach (SIGNUP_COURSES as $slug): $c = learner_catalogue()[$slug] ?? null; if (!$c) continue; ?>
+          <?php foreach ($signupCourses as $slug): $c = learner_catalogue()[$slug] ?? null; if (!$c) continue; ?>
             <label class="su-course">
               <input type="checkbox" name="courses[]" value="<?= e($slug) ?>"<?= in_array($slug, $old['courses'], true) ? ' checked' : '' ?>>
               <span><strong><?= e((string) $c['title']) ?></strong><small><?= e((string) $c['note']) ?></small></span>
@@ -233,12 +281,26 @@ $err = static fn(string $k): string =>
         <div class="field"><label for="s-email">Email address</label>
           <input id="s-email" type="email" name="email" value="<?= e($old['email']) ?>" autocomplete="email" required>
           <?= $err('email') ?></div>
+        <?php if ($community): ?>
+        <div class="two">
+          <div class="field"><label for="s-phone">Cellphone / WhatsApp number <span class="opt">(optional)</span></label>
+            <input id="s-phone" type="tel" name="phone" value="<?= e($old['phone']) ?>" autocomplete="tel" placeholder="e.g. 082 123 4567">
+            <?= $err('phone') ?></div>
+          <div class="field"><label for="s-hub">Which hub, school or community are you from?</label>
+            <input id="s-hub" type="text" name="hub" value="<?= e($old['hub']) ?>" placeholder="e.g. Mamelodi Cricket Hub" required>
+            <?= $err('hub') ?></div>
+        </div>
+        <div class="field"><label for="s-ref">Who told you about the academy? <span class="opt">(optional)</span></label>
+          <input id="s-ref" type="text" name="referral" value="<?= e($old['referral']) ?>" placeholder="e.g. a friend's name, your trainer, Instagram">
+          </div>
+        <?php else: ?>
         <div class="two">
           <div class="field"><label for="s-emp">Employee number <span class="opt">(if you have one)</span></label>
             <input id="s-emp" type="text" name="employee_no" value="<?= e($old['employee_no']) ?>" placeholder="<?= e(brand('empno_example')) ?>"></div>
           <div class="field"><label for="s-dept">Department / team <span class="opt">(optional)</span></label>
             <input id="s-dept" type="text" name="department" value="<?= e($old['department']) ?>" placeholder="<?= e(brand('dept_example')) ?>"></div>
         </div>
+        <?php endif; ?>
         <div class="two">
           <div class="field"><label for="s-pass">Choose a password</label>
             <input id="s-pass" type="password" name="password" autocomplete="new-password" minlength="<?= PASSWORD_MIN_LENGTH ?>" required>
@@ -287,6 +349,7 @@ $err = static fn(string $k): string =>
     if (!v('first_name')) problems.push('Enter your first name.');
     if (!v('last_name')) problems.push('Enter your surname.');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))) problems.push('Enter a valid email address.');
+    if (f.querySelector('[name="hub"]') && !v('hub')) problems.push('Tell us which hub, school or community you are from.');
     var p = f.querySelector('[name="password"]').value, c = f.querySelector('[name="confirm"]').value;
     if (p.length < MIN) problems.push('Your password needs at least ' + MIN + ' characters.');
     else if (p !== c) problems.push('The two passwords do not match.');

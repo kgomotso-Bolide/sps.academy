@@ -69,7 +69,7 @@ if (is_post()) {
            course without going through HR. Only the self-enrol list, only a
            learner account (learner_enrol_user() refuses staff), only themselves. */
         $slug = post_str('course', 60);
-        if (!brand_has('self_signup') || !in_array($slug, LEARNER_SELF_ENROL_COURSES, true)) {
+        if (!brand_has('self_signup') || !in_array($slug, learner_self_enrol_courses(), true)) {
             $error = 'That course cannot be added from here. Ask the academy about it.';
         } else {
             $r = db_optional(fn() => learner_enrol_user((int) $me['id'], $slug));
@@ -422,7 +422,7 @@ function when_local(?string $utc): string
          Register Now) puts that one first and says so. */
       $onSlugs = array_map(fn($e) => (string) $e['course_slug'], $enrolments ?: []);
       $canAdd  = $me['role'] === 'learner' && brand_has('self_signup')
-          ? array_values(array_diff(LEARNER_SELF_ENROL_COURSES, $onSlugs)) : [];
+          ? array_values(array_diff(learner_self_enrol_courses(), $onSlugs)) : [];
       $addWant = (string) ($_GET['add'] ?? '');
       if (in_array($addWant, $canAdd, true)) {
           $canAdd = array_values(array_unique(array_merge([$addWant], $canAdd)));

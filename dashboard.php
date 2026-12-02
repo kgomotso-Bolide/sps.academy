@@ -46,7 +46,7 @@ $greet = $hour < 12 ? 'Good morning' : ($hour < 17 ? 'Good afternoon' : 'Good ev
 $notice  = (db_optional(fn() => notices_for_learner($uid, 1), []) ?: [])[0] ?? null;
 $onSlugs = array_map(fn($e) => (string) $e['course_slug'], $j['enrolments']);
 $canAdd  = $me['role'] === 'learner' && brand_has('self_signup')
-    ? array_values(array_diff(LEARNER_SELF_ENROL_COURSES, $onSlugs)) : [];
+    ? array_values(array_diff(learner_self_enrol_courses(), $onSlugs)) : [];
 $nb = $j['nextBadge'];
 
 audit('learner.dashboard_viewed', 'users', $uid, 'home · ' . count($j['courses']) . ' course(s)');

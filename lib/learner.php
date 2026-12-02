@@ -210,6 +210,25 @@ function learner_catalogue(): array
    the platform yet would be an empty dashboard and a question for HR. */
 const LEARNER_SELF_ENROL_COURSES = ['project-management', 'procurement-officer', 'new-venture-creation'];
 
+/* The self-enrol list for THIS academy: the shared list above plus whatever its
+   lib/brand.php names in 'self_enrol_extra' (2 Dec 2026, AI&U: the two Software
+   Developer certificates, for the hub learners). Only a course this catalogue
+   knows and carries the module structure for ('tracked') can be added, so a
+   typo or an empty course can never reach a sign-up form. Every caller uses
+   this, never the constant, so a site's additions show everywhere at once. */
+function learner_self_enrol_courses(): array
+{
+    $cat  = learner_catalogue();
+    $list = LEARNER_SELF_ENROL_COURSES;
+    foreach (brand_list('self_enrol_extra') as $slug) {
+        $slug = (string) $slug;
+        if (isset($cat[$slug]) && !empty($cat[$slug]['tracked']) && !in_array($slug, $list, true)) {
+            $list[] = $slug;
+        }
+    }
+    return $list;
+}
+
 function learner_course_valid(string $slug): bool
 {
     return array_key_exists($slug, learner_catalogue());
