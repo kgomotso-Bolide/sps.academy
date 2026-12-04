@@ -225,6 +225,13 @@ if (is_post()) {
             } catch (Throwable $e) {
                 app_log('SIGNUP WELCOME LETTER FAILED (user ' . $uid . '): ' . $e->getMessage());
             }
+            try {
+                notify_learner_event('signup', $user,
+                    array_map(fn($s) => learner_course_title($s), $old['courses']),
+                    $community ? ['Phone' => $old['phone'], 'Hub' => $old['hub'], 'Referral' => $old['referral']] : []);
+            } catch (Throwable $e) {
+                app_log('SIGNUP NOTIFY FAILED (user ' . $uid . '): ' . $e->getMessage());
+            }
             exit;
         }
     }

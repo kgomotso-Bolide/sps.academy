@@ -30,12 +30,65 @@ defined('APP_BOOTED') or exit('lib/mail.php is not a page.');
  */
 function notify(string $subject, string $body, ?string $replyTo = null): bool
 {
-    $to = (string) (app_config('notify_email') ?? '');
+    /* Who gets it (4 Dec 2026): the server config's notify_email (one address,
+       or several separated by commas) plus any addresses in 'notify_emails' in
+       this academy's lib/brand.php. Each address gets its own copy, so one bad
+       address cannot stop the others, and nobody sees who else was sent it. */
+    $list = notify_recipients();
+    if ($list !== []) {
+        $sent = false;
+        foreach ($list as $addr) {
+            if (mail_send($addr, $subject, $body, $replyTo)) $sent = true;
+        }
+        return $sent;
+    }
+    $to = '';
     if ($to === '') {
         app_log('NOTIFY SKIPPED — no notify_email configured');
         return false;
     }
     return mail_send($to, $subject, $body, $replyTo);
+}
+
+/** The notification list: config notify_email plus brand 'notify_emails', no repeats. */
+function notify_recipients(): array
+{
+    $raw = array_merge(
+        explode(',', (string) (app_config('notify_email') ?? '')),
+        array_map('strval', function_exists('brand_list') ? brand_list('notify_emails') : [])
+    );
+    $out = [];
+    foreach ($raw as $a) {
+        $a = strtolower(trim($a));
+        if ($a !== '' && filter_var($a, FILTER_VALIDATE_EMAIL) && !in_array($a, $out, true)) $out[] = $a;
+    }
+    return $out;
+}
+
+/**
+ * Tell the academy team that a learner signed up or added a course (4 Dec 2026,
+ * AI&U). Only on an academy whose lib/brand.php lists 'notify_emails', so the
+ * other academies' inboxes do not change. Never includes the password.
+ */
+function notify_learner_event(string $what, array $user, array $courseTitles, array $extra = []): bool
+{
+    if (!function_exists('brand_list') || brand_list('notify_emails') === []) return false;
+    $name  = trim((string) ($user['first_name'] ?? '') . ' ' . (string) ($user['last_name'] ?? ''));
+    $lines = [
+        ($what === 'signup' ? 'A new learner has signed up on ' : 'A learner has added a course on ') . tenant_name() . '.',
+        '',
+        'Name:     ' . $name,
+        'Email:    ' . (string) ($user['email'] ?? ''),
+    ];
+    foreach ($extra as $label => $value) {
+        if ((string) $value !== '') $lines[] = str_pad($label . ':', 10) . (string) $value;
+    }
+    $lines[] = 'Course' . (count($courseTitles) === 1 ? ':   ' : 's:  ') . implode(', ', $courseTitles);
+    $lines[] = 'When:     ' . gmdate('j M Y, H:i', time() + 2 * 3600) . ' (SAST)';
+    $lines[] = '';
+    $lines[] = 'See them in the academy admin: Learners, and Registrations for sign-ups.';
+    $subject = ($what === 'signup' ? 'New sign-up: ' : 'Course added: ') . $name . ' (' . implode(', ', $courseTitles) . ')';
+    return notify($subject, implode("\n", $lines), (string) ($user['email'] ?? '') ?: null);
 }
 
 /**

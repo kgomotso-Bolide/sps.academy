@@ -74,8 +74,22 @@ if (is_post()) {
         } else {
             $r = db_optional(fn() => learner_enrol_user((int) $me['id'], $slug));
             if ($r === null)   $error  = db_schema_notice();
-            elseif ($r['ok'])  $notice = 'You are now on ' . learner_course_title($slug)
-                                       . '. Its modules and files are below.';
+            elseif ($r['ok']) {
+                $notice = 'You are now on ' . learner_course_title($slug)
+                        . '. Its modules and files are below.';
+                /* Tell the academy team (4 Dec 2026), after the page has gone to
+                   the learner, so a slow mail server never holds it up. */
+                $who = $me; $title = learner_course_title($slug);
+                register_shutdown_function(function () use ($who, $title) {
+                    if (function_exists('fastcgi_finish_request')) fastcgi_finish_request();
+                    try {
+                        require_once __DIR__ . '/lib/mail.php';
+                        notify_learner_event('course', $who, [$title]);
+                    } catch (Throwable $e) {
+                        app_log('ADD-COURSE NOTIFY FAILED: ' . $e->getMessage());
+                    }
+                });
+            }
             else               $error  = $r['message'];
         }
         csrf_rotate();
