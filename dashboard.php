@@ -33,7 +33,7 @@ $uid = (int) $me['id'];
    since 8 Dec 2026, SPS and Maziv "-v2" mixed-group ones, the rest the originals),
    so the picture is the newest that exists here. */
 $dashImg = static function (string $slug): string {
-    foreach (["images/course-$slug-v3.jpg", "images/course-$slug-v2.jpg", "images/course-$slug.jpg"] as $p) {
+    foreach (["images/course-$slug-v4.jpg", "images/course-$slug-v3.jpg", "images/course-$slug-v2.jpg", "images/course-$slug.jpg"] as $p) {
         if (is_file(__DIR__ . '/' . $p)) return $p;
     }
     return 'images/hero.jpg';

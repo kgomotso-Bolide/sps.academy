@@ -2,13 +2,13 @@
 (function(){
   var CARDS=[
     ["Occupational Certificate: Project Manager","project-management","images/course-project-management-v3.jpg","50% 50%"],
-    ["Procurement Officer","procurement-officer","images/course-procurement-officer-v3.jpg","50% 50%"],
+    ["Procurement Officer","procurement-officer","images/course-procurement-officer-v4.jpg","50% 50%"],
     ["AI & New Venture Creation","new-venture","images/course-ai-new-venture.jpg","50% 20%"], // before NVC: the match is "title contains", first hit wins
     ["New Venture Creation","new-venture-creation","images/course-new-venture-creation-v3.jpg","50% 50%"],
     ["Engineering Candidacy Programme","engineering-candidacy","images/hero.jpg"],
-    ["AI & Software Development","ai-software-development","images/course-ai-software-development-v3.jpg","50% 50%"],
+    ["AI & Software Development","ai-software-development","images/course-ai-software-development-v4.jpg","50% 50%"],
     ["Procurement Skills","procurement","images/course-procurement-v3.jpg","50% 50%"],
-    ["AI Fundamentals for the Workplace","ai-fundamentals","images/course-ai-fundamentals-v2.jpg","50% 50%"],
+    ["AI Fundamentals for the Workplace","ai-fundamentals","images/course-ai-fundamentals-v3.jpg","50% 50%"],
     ["AI Tools for Productivity","ai-tools-productivity","images/course-ai-tools-productivity-v3.jpg","50% 50%"],
     ["Responsible & Ethical AI Use","responsible-ai","images/course-responsible-ai-v3.jpg","50% 50%"],
     ["AI for Leaders & Managers","ai-leaders","images/course-ai-leaders-v3.jpg","50% 50%"],
