@@ -39,31 +39,41 @@
 <header class="hero" id="home">
   <div class="hero-photo" style="background-image:url(images/hero.jpg)"></div>
   <div class="hero-inner">
-    <h1>Welcome To The SPS Academy</h1>
-    <!-- A plain GET to /courses, so it still works with JavaScript off. The
-         catalogue reads ?q= on load and opens filtered across every school —
-         see the seed at the bottom of courses-index.js. -->
-    <form class="hero-search" action="courses" method="get" role="search">
-      <input type="search" name="q" placeholder="What do you want to learn?" aria-label="Search courses">
-      <button class="go" type="submit" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
-    </form>
-    <div class="hero-cta">
-      <a href="courses" class="btn btn-soft">Explore our courses</a>
-      <a href="contact" class="btn btn-white">Talk to our team</a>
-    </div>
+    <!-- 8 Dec 2026 (Sibusiso): the search field and the two pills ("Explore our
+         courses", "Talk to our team") are gone, and the welcome line is smaller,
+         in a signature-style script (.hero-sign in styles.css). -->
+    <h1 class="hero-sign">Welcome to the SPS Academy</h1>
   </div>
   <div class="hero-curve" aria-hidden="true"><svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,70 L0,34 C280,72 620,72 720,50 C860,20 1180,6 1440,44 L1440,70 Z" fill="#ffffff"/></svg></div>
 </header>
-<!-- Skills Building. Kgomotso's wording, in this site's voice — see the note
-     beside .pillar in styles.css for what changed from the card she sent and
-     why. Brand-neutral on purpose: this band is identical on all five
-     academies, so it is one edit here and a copy across. -->
-<section class="pillar">
-  <div class="wrap pillar-inner">
-    <div class="pillar-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="m8.5 8.5 2 2 4-4"/><path d="M8 13.5h5"/><circle cx="17" cy="18" r="3.2"/><path d="m15.4 20.6-.4 2.4 2-1.1 2 1.1-.4-2.4"/></svg></div>
-    <div>
-      <span class="eyebrow">Skills Building</span>
-      <p>Upskilling, reskilling and workforce training — so you are ready for the job you want next, or the business you want to start.</p>
+<!-- Intake band. Moved up on 8 Dec 2026 (Sibusiso) to sit straight under the hero, where
+     the "Skills Building" band was; that band was removed the same day.
+      Until 13 Sep 2026 this announced the 10 September 2026 start that
+     Centenary Networks confirmed on 12 Aug. That date passed and no next intake date
+     has been given, so the band no longer names one: it says registration is open and
+     leads with the 240 credits instead. When Centenary confirm the next start, put
+     the day and month back in .intake-day/.intake-mon and the date in the heading. -->
+<section class="intake">
+  <div class="wrap intake-grid reveal">
+    <div class="intake-when">
+      <span class="intake-eyebrow"><span class="dot"></span> Registration open</span>
+      <div class="intake-day">240</div>
+      <div class="intake-mon">credits · NQF Level 5</div>
+    </div>
+    <div class="intake-body">
+      <span class="intake-tag">Accredited · NQF 5</span>
+      <h2>Register for the Project Manager qualification</h2>
+      <p>The registered project-management qualification — 240 credits at NQF Level 5, online or in person, assessed by Centenary Networks. Register now and we will confirm your start date with you.</p>
+      <ul class="intake-facts">
+        <li>SAQA ID 101869</li>
+        <li>240 credits</li>
+        <li>Online or in person</li>
+        <li>Funded by SPS</li>
+      </ul>
+      <div class="btn-row">
+        <a href="signup?course=project-management" class="btn btn-primary">Register Now</a>
+        <a href="course?c=project-management" class="btn btn-ghost">See what it covers</a>
+      </div>
     </div>
   </div>
 </section>
@@ -100,35 +110,6 @@
       </div>
     </div>
     <p class="hp-strip reveal"><strong>Teacher-led, always.</strong> Technology helps give each learner individual attention at scale; it does not replace the person. Your facilitator sees your progress, runs the live sessions and the register, and signs off your work.</p>
-  </div>
-</section>
-<!-- Intake band. Until 13 Sep 2026 this announced the 10 September 2026 start that
-     Centenary Networks confirmed on 12 Aug. That date passed and no next intake date
-     has been given, so the band no longer names one: it says registration is open and
-     leads with the 240 credits instead. When Centenary confirm the next start, put
-     the day and month back in .intake-day/.intake-mon and the date in the heading. -->
-<section class="intake">
-  <div class="wrap intake-grid reveal">
-    <div class="intake-when">
-      <span class="intake-eyebrow"><span class="dot"></span> Registration open</span>
-      <div class="intake-day">240</div>
-      <div class="intake-mon">credits · NQF Level 5</div>
-    </div>
-    <div class="intake-body">
-      <span class="intake-tag">Accredited · NQF 5</span>
-      <h2>Register for the Project Manager qualification</h2>
-      <p>The registered project-management qualification — 240 credits at NQF Level 5, online or in person, assessed by Centenary Networks. Register now and we will confirm your start date with you.</p>
-      <ul class="intake-facts">
-        <li>SAQA ID 101869</li>
-        <li>240 credits</li>
-        <li>Online or in person</li>
-        <li>Funded by SPS</li>
-      </ul>
-      <div class="btn-row">
-        <a href="signup?course=project-management" class="btn btn-primary">Register Now</a>
-        <a href="course?c=project-management" class="btn btn-ghost">See what it covers</a>
-      </div>
-    </div>
   </div>
 </section>
 
