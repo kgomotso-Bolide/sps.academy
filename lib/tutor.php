@@ -430,7 +430,7 @@ function tutor_provider_reply(string $intent, array $ctx): array
     if ($r !== null && empty($r['capped'])) return $r;
     $s = tutor_static_reply($intent, $ctx) + ['provider' => 'static'];
     if (!empty($ctx['ai']) && $r === null && in_array($intent, TUTOR_CLAUDE_INTENTS, true) && !tutor_claude_on()) {
-        array_unshift($s['blocks'], ['type' => 'note', 'text' => "The AI Tutor isn't connected yet, so this is the standard tutor's answer from your material."]);
+        array_unshift($s['blocks'], ['type' => 'note', 'text' => "The Claude AI Tutor isn't connected yet, so this is the standard tutor's answer from your material."]);
     }
     if ($r !== null) {
         array_unshift($s['blocks'], ['type' => 'note', 'text' => "You've used this month's " . tutor_claude_cap()

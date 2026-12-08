@@ -61,7 +61,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
        "tell me more"), passages already shown, quiz points already asked. */
     /* The paid AI Tutor (ai-tutor.php) sends mode=ai: Claude answers, for those allowed. */
     $ai = (string) ($_POST['mode'] ?? '') === 'ai';
-    if ($ai && !ai_tutor_allowed($me)) $j(['ok' => false, 'error' => 'ai', 'message' => "The AI Tutor isn't switched on for your account. The free Tutor is still yours to use."], 403);
+    if ($ai && !ai_tutor_allowed($me)) $j(['ok' => false, 'error' => 'ai', 'message' => "The Claude AI Tutor isn't switched on for your account. The free Tutor is still yours to use."], 403);
 
     $ints = static fn(string $k): array => array_slice(array_values(array_filter(array_map('intval',
         explode(',', (string) ($_POST[$k] ?? ''))), fn($n) => $n >= 0)), 0, 200);
@@ -107,7 +107,7 @@ $used = $AI && $allowed ? tutor_claude_used((int) $me['id']) : 0;
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title><?= $AI ? 'AI Tutor' : 'Tutor' ?> — <?= e(brand('academy')) ?></title>
+<title><?= $AI ? 'Claude AI Tutor' : 'Tutor' ?> — <?= e(brand('academy')) ?></title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="<?= e(asset('styles.css')) ?>">
 </head>
@@ -117,7 +117,7 @@ $used = $AI && $allowed ? tutor_claude_used((int) $me['id']) : 0;
 <main class="dash tutor-page">
   <header class="dash-title">
     <?php if ($AI): ?>
-      <h1>Your <span>AI</span> tutor</h1>
+      <h1>Your <span>Claude AI</span> tutor</h1>
       <p>Explains your course in plain words, gives worked examples and answers follow-up questions, by text or by voice. It works from your course material, and shows you where each answer came from.</p>
     <?php else: ?>
       <h1>Your study <span>tutor</span></h1>
@@ -127,7 +127,7 @@ $used = $AI && $allowed ? tutor_claude_used((int) $me['id']) : 0;
 
   <?php if ($AI && !$allowed): ?>
     <section class="ait-offer">
-      <span class="pill">Paid add-on</span>
+      <span class="pill">Buy token</span>
       <h2>A tutor that explains, not just quotes</h2>
       <ul class="ait-list">
         <li>Explanations written for you, in plain words, from your own course material</li>
@@ -137,10 +137,10 @@ $used = $AI && $allowed ? tutor_claude_used((int) $me['id']) : 0;
         <li>Up to <?= (int) tutor_claude_cap() ?> questions a month</li>
       </ul>
       <?php if ($row !== null && (string) $row['ends_on'] < ai_tutor_today()): ?>
-        <p class="ait-ended">Your AI Tutor access ended on <?= e(date('j F Y', strtotime((string) $row['ends_on']))) ?>.</p>
+        <p class="ait-ended">Your Claude AI Tutor access ended on <?= e(date('j F Y', strtotime((string) $row['ends_on']))) ?>.</p>
       <?php endif; ?>
-      <p>To add it to your account, ask the academy. Once it is switched on, this page becomes your AI Tutor.</p>
-      <p class="ait-act"><a class="btn btn-primary" href="contact?course=<?= rawurlencode('AI Tutor') ?>">Ask for the AI Tutor</a>
+      <p>To add it to your account, ask the academy. Once it is switched on, this page becomes your Claude AI Tutor.</p>
+      <p class="ait-act"><a class="btn btn-primary" href="contact?course=<?= rawurlencode('Claude AI Tutor') ?>">Ask for the Claude AI Tutor</a>
          <a class="btn btn-ghost" href="tutor">Use the free Tutor</a></p>
     </section>
   <?php elseif (!$courses): ?>
@@ -176,7 +176,7 @@ $used = $AI && $allowed ? tutor_claude_used((int) $me['id']) : 0;
         ? 'Your questions are not saved here. To write each answer, your question and the matching course material are sent to Anthropic, the company that makes the Claude AI model.'
         : 'Your questions are not saved.'; ?></p>
     <?php if (!$AI && brand_has('ai_tutor')): ?>
-      <p class="tutor-note">Want explanations written for you, with worked examples? <a href="ai-tutor">Try the AI Tutor</a>.</p>
+      <p class="tutor-note">Want explanations written for you, with worked examples? <a href="ai-tutor">Try the Claude AI Tutor</a>.</p>
     <?php endif; ?>
   <?php endif; ?>
 </main>

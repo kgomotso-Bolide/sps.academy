@@ -249,7 +249,7 @@ function chrome_app_shell(array $o): void
         /* The paid AI Tutor, where 'ai_tutor' is on (8 Dec 2026). Shown to everyone:
            a learner without access gets the page that says what it is and how to get it. */
         if (brand_has('ai_tutor')) {
-            array_splice($items, 4, 0, [['ai-tutor', 'ai-tutor', 'AI Tutor',
+            array_splice($items, 4, 0, [['ai-tutor', 'ai-tutor', 'Claude AI Tutor',
                 '<path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>']]);
         }
     }
@@ -288,7 +288,7 @@ function chrome_staff_shell(array $o): void
         $items[] = ['admin-users',    'admin-users',    'Accounts',      $i['users']];
         $items[] = ['admin-rpl',      'rpl',            'RPL',           $i['cert']];
         /* 8 Dec 2026: who has the paid AI Tutor. Admins only: it is a billing decision. */
-        if (brand_has('ai_tutor')) $items[] = ['admin-ai-tutor', 'ai-tutor', 'AI Tutor', $i['score']];
+        if (brand_has('ai_tutor')) $items[] = ['admin-ai-tutor', 'ai-tutor', 'Claude AI Tutor', $i['score']];
     } else {
         $items[] = 'Learners';
         $items[] = ['trainer', 'trainer', 'My learners', $i['users']];

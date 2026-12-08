@@ -37,7 +37,7 @@ if (is_post()) {
                 if ($u === null) return [false, 'There is no account with that email address on this academy.'];
                 if ((string) $u['status'] !== 'active') return [false, 'That account is disabled. Enable it on Accounts first.'];
                 $g = ai_tutor_grant((int) $u['id'], $months, (int) $me['id'], trim((string) ($_POST['note'] ?? '')));
-                return [true, $u['first_name'] . ' ' . $u['last_name'] . ' has the AI Tutor until ' . date('j F Y', strtotime($g['ends_on'])) . '.'];
+                return [true, $u['first_name'] . ' ' . $u['last_name'] . ' has the Claude AI Tutor until ' . date('j F Y', strtotime($g['ends_on'])) . '.'];
             }
             if ($do === 'revoke') {
                 ai_tutor_revoke((int) ($_POST['uid'] ?? 0));
@@ -61,7 +61,7 @@ $why = tutor_claude_unready();
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Tutor — <?= e(brand('academy')) ?></title>
+<title>Claude AI Tutor — <?= e(brand('academy')) ?></title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="<?= e(asset('styles.css')) ?>">
 </head>
@@ -73,13 +73,13 @@ $why = tutor_claude_unready();
 
     <div class="adm-head">
       <div>
-        <span class="eyebrow">Paid add-on</span>
-        <h2>AI Tutor</h2>
+        <span class="eyebrow">Buy token</span>
+        <h2>Claude AI Tutor</h2>
       </div>
     </div>
 
     <div class="mat-intro">
-      <p>The AI Tutor is the study tutor with Claude writing the answers: explanations, worked examples and
+      <p>The Claude AI Tutor is the study tutor with Claude writing the answers: explanations, worked examples and
          follow-ups, from the learner's own course material. It costs money for every answer, so it is a paid
          add-on. Once a learner (or their employer) has paid, switch it on here for the months they paid for.
          Each learner can ask up to <?= (int) tutor_claude_cap() ?> questions a month. The free Tutor stays
@@ -87,12 +87,12 @@ $why = tutor_claude_unready();
     </div>
 
     <?php if ($why !== '' && $why !== 'switched off'): ?>
-      <p class="form-err" role="alert">The AI Tutor is not connected on the server yet (<?= e($why) ?>). Learners you switch on will get the free Tutor's answers until it is.</p>
+      <p class="form-err" role="alert">The Claude AI Tutor is not connected on the server yet (<?= e($why) ?>). Learners you switch on will get the free Tutor's answers until it is.</p>
     <?php elseif ($why === 'switched off'): ?>
       <p class="form-err" role="alert">Claude is not switched on in the server configuration yet. Learners you switch on here will get the free Tutor's answers, with a note saying so, until it is.</p>
     <?php endif; ?>
     <?php if ($everyone): ?>
-      <p class="adm-notice" role="status">On this academy every learner has the AI Tutor (lib/brand.php says 'all'), so nobody needs switching on here.</p>
+      <p class="adm-notice" role="status">On this academy every learner has the Claude AI Tutor (lib/brand.php says 'all'), so nobody needs switching on here.</p>
     <?php endif; ?>
     <?php if (db_schema_incomplete()): ?>
       <p class="form-err" role="alert"><?= e(db_schema_notice()) ?></p>
@@ -142,7 +142,7 @@ $why = tutor_claude_unready();
             <td><?= (int) $r['used'] ?> of <?= (int) tutor_claude_cap() ?></td>
             <td><?= e((string) ($r['note'] ?? '')) ?></td>
             <td>
-              <form method="POST" style="display:inline" onsubmit="return confirm('Remove AI Tutor access for this learner?');">
+              <form method="POST" style="display:inline" onsubmit="return confirm('Remove Claude AI Tutor access for this learner?');">
                 <?= csrf_field() ?>
                 <input type="hidden" name="do" value="revoke">
                 <input type="hidden" name="uid" value="<?= (int) $r['user_id'] ?>">
