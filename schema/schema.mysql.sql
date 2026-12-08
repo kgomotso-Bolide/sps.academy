@@ -1075,3 +1075,23 @@ CREATE TABLE IF NOT EXISTS rpl_standard (
   CONSTRAINT fk_rplstd_tenant FOREIGN KEY (tenant_id) REFERENCES tenants (id),
   CONSTRAINT fk_rplstd_staff  FOREIGN KEY (set_by)    REFERENCES users (id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ---------------------------------------------------------------------------
+-- ai_tutor_access (8 Dec 2026): who may use the paid AI Tutor (Claude) and until
+-- when. One row a learner; granting again moves the end date. See lib/tutor_claude.php.
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS ai_tutor_access (
+  id          INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  tenant_id   INT UNSIGNED NOT NULL,
+  user_id     INT UNSIGNED NOT NULL,
+  starts_on   DATE         NOT NULL,
+  ends_on     DATE         NOT NULL,
+  note        VARCHAR(255)     NULL,
+  granted_at  DATETIME     NOT NULL,
+  granted_by  INT UNSIGNED     NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_aitutor_user (tenant_id, user_id),
+  CONSTRAINT fk_aitutor_tenant FOREIGN KEY (tenant_id)  REFERENCES tenants (id),
+  CONSTRAINT fk_aitutor_user   FOREIGN KEY (user_id)    REFERENCES users (id),
+  CONSTRAINT fk_aitutor_staff  FOREIGN KEY (granted_by) REFERENCES users (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

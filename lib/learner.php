@@ -751,7 +751,7 @@ function learner_delete_account(int $userId, int $byUserId): array
     $poeFiles = $files('poe_files');
     $rplFiles = $files('rpl_claims');
 
-    $owned = ['rpl_credits', 'rpl_claims', 'poe_files', 'poe_submissions', 'quiz_attempt_grants',
+    $owned = ['ai_tutor_access', 'rpl_credits', 'rpl_claims', 'poe_files', 'poe_submissions', 'quiz_attempt_grants',
               'quiz_attempts', 'class_attendance', 'logbook_entries', 'letters_sent', 'learner_progress',
               'progress_reports', 'trainer_courses', 'password_resets', 'account_invites', 'consents'];
     $byCols = [['enrolments', 'enrolled_by'], ['account_invites', 'invited_by'], ['quiz_attempt_grants', 'granted_by'],
@@ -759,7 +759,7 @@ function learner_delete_account(int $userId, int $byUserId): array
                ['rpl_credits', 'decided_by'], ['rpl_standard', 'set_by'], ['materials', 'updated_by'],
                ['material_files', 'updated_by'], ['quizzes', 'updated_by'], ['topic_sections', 'updated_by'],
                ['course_links', 'updated_by'], ['class_links', 'updated_by'], ['classes', 'created_by'],
-               ['notices', 'created_by'], ['trainer_courses', 'created_by']];
+               ['notices', 'created_by'], ['trainer_courses', 'created_by'], ['ai_tutor_access', 'granted_by']];
 
     $pdo = db();
     $pdo->beginTransaction();

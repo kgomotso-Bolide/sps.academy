@@ -77,7 +77,7 @@ return [
 
   /* Bumped on any release that changes styles.css or a .js file.
      See asset() in lib/chrome.php for why this is not optional. */
-  'asset_version' => '20261208a',
+  'asset_version' => '20261208c',
 
   /* Self sign-up (10 Nov 2026, Kgomotso): a person creates their own account on
      signup.php and puts themselves on a course, with no HR step. ON FOR SPS ONLY.
@@ -98,6 +98,10 @@ return [
      static until a model is connected. Sidebar item, a Home card, and an
      "Ask your tutor" panel on module pages. See lib/tutor.php. */
   'tutor' => '1',
+  /* The paid AI Tutor tab (8 Dec 2026, Sibusiso): Claude writes the answers, for
+     learners an admin switches on (Administration > AI Tutor). '1' = per learner,
+     'all' = every learner (the company pays). See lib/tutor_claude.php. */
+  'ai_tutor' => '1',
   /* The guided tour of the signed-in area (18 Nov 2026): Skip tour / Back / Next,
      once on first arrival, replayed from "Take the tour". See tour.js. */
   'tour' => '1',

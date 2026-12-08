@@ -513,3 +513,17 @@ CREATE TABLE IF NOT EXISTS rpl_standard (
   set_by      INTEGER REFERENCES users (id)
 );
 CREATE UNIQUE INDEX IF NOT EXISTS uq_rplstd ON rpl_standard (tenant_id, course_slug, route, module_code);
+
+-- ai_tutor_access (8 Dec 2026): who may use the paid AI Tutor (Claude) and until
+-- when. One row a learner; granting again moves the end date. See lib/tutor_claude.php.
+CREATE TABLE IF NOT EXISTS ai_tutor_access (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  tenant_id   INTEGER NOT NULL REFERENCES tenants (id),
+  user_id     INTEGER NOT NULL REFERENCES users (id),
+  starts_on   TEXT    NOT NULL,
+  ends_on     TEXT    NOT NULL,
+  note        TEXT,
+  granted_at  TEXT    NOT NULL,
+  granted_by  INTEGER REFERENCES users (id)
+);
+CREATE UNIQUE INDEX IF NOT EXISTS uq_aitutor_user ON ai_tutor_access (tenant_id, user_id);

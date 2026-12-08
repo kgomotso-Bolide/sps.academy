@@ -22,3 +22,8 @@ private/
 # verification report carries the company registration number, VAT number,
 # physical address and the ownership percentages.
 private/
+
+# The tutor's Claude library is BUILT from tools/tutor-sdk/composer.lock by the
+# install-tutor-sdk workflow; only the pinned versions belong in git.
+tools/tutor-sdk/vendor/
+tools/tutor-sdk/*.phar

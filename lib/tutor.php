@@ -50,15 +50,16 @@ declare(strict_types=1);
  *   and that retrieval stays: a model is given these passages and told to
  *   answer only from them, which is what keeps it on the course. The provider
  *   is chosen by the server config 'tutor_provider' ('static' unless set).
- *   Only 'static' exists today; anything else falls back to it. Add the
- *   provider in tutor_provider_reply() and keep the reply shape the same.
+ *   'claude' (30 Nov 2026) is lib/tutor_claude.php: Claude Sonnet writes the
+ *   explanations and follow-ups from those passages; everything else, and
+ *   any failure, stays static. The reply shape is the same either way.
  *
  * PRIVACY
  *   Questions are not stored. The audit log records that the tutor was used,
- *   with the kind of question and the module, never the words typed. Before
- *   a third-party model is connected, the privacy notice must say that the
- *   question and passages are sent to it (POPIA), so that is a decision for
- *   Kgomotso, not a config switch to flip quietly.
+ *   with the kind of question and the module, never the words typed. With
+ *   Claude switched on, the question and passages ARE sent to Anthropic, and
+ *   the privacy notice must say so (POPIA) before it is on for learners. That
+ *   is a decision for Kgomotso, not a config switch to flip quietly.
  */
 
 const TUTOR_MAX_Q      = 600;    // characters in a question
@@ -420,15 +421,22 @@ function tutor_answer(array $ctx): array
     return $reply + ['intent' => $intent];
 }
 
-/** The seam for a model provider. Only 'static' exists today. */
+/** The seam for a model provider: Claude where lib/tutor_claude.php says it can answer, static otherwise. */
 function tutor_provider_reply(string $intent, array $ctx): array
 {
-    $provider = (string) (app_config_safe('tutor_provider') ?? 'static');
-    // When a model is connected: retrieve with tutor_find() exactly as the
-    // static tutor does, send those passages with the question (and lastq for
-    // follow-ups), return the same {blocks, chips} shape. Until then, every
-    // provider is static.
-    return tutor_static_reply($intent, $ctx) + ['provider' => 'static'];
+    require_once __DIR__ . '/tutor_claude.php';
+    /* Claude answers only on the paid AI Tutor (ctx 'ai', checked in tutor.php); the free Tutor stays static. */
+    $r = !empty($ctx['ai']) ? tutor_claude_reply($intent, $ctx) : null;
+    if ($r !== null && empty($r['capped'])) return $r;
+    $s = tutor_static_reply($intent, $ctx) + ['provider' => 'static'];
+    if (!empty($ctx['ai']) && $r === null && in_array($intent, TUTOR_CLAUDE_INTENTS, true) && !tutor_claude_on()) {
+        array_unshift($s['blocks'], ['type' => 'note', 'text' => "The AI Tutor isn't connected yet, so this is the standard tutor's answer from your material."]);
+    }
+    if ($r !== null) {
+        array_unshift($s['blocks'], ['type' => 'note', 'text' => "You've used this month's " . tutor_claude_cap()
+            . ' written answers, so until the 1st I\'m showing you what your material says directly.']);
+    }
+    return $s;
 }
 
 function tutor_source(array $p): array

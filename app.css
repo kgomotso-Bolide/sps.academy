@@ -547,3 +547,19 @@ body:has(> .app-side) label.reg-radio:not(:has(.reg-dot)) input{position:static;
 .ac-chips span{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.85)}
 .sk-kicker em,.sk-start{background:transparent;color:var(--app-ink);border:1px solid var(--app-ink);border-radius:999px}
 .sk-start{padding:3px 9px}
+
+/* The AI Tutor page (8 Dec 2026, ai-tutor.php): the offer a learner without
+   access sees, and the monthly meter above the chat for one who has it. */
+.dash section.ait-offer{max-width:720px;background:#fff;border:1px solid var(--app-line);border-radius:16px;padding:28px 30px;margin-top:8px}
+.ait-offer h2{font-size:22px;margin:12px 0 14px}
+.ait-offer .pill{background:transparent;color:var(--app-ink);border:1px solid var(--app-ink);border-radius:999px}
+.ait-list{margin:0 0 18px;padding-left:20px;line-height:1.75;color:var(--app-ink)}
+.ait-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.ait-ended{font-weight:700}
+.ait-meter{display:inline-block;font-size:12.5px;font-weight:600;color:var(--app-ink);border:1px solid var(--app-ink);
+  border-radius:999px;padding:4px 12px;margin:4px 0 12px}
+
+/* PURE WHITE (8 Dec 2026, Kgomotso): no cream behind the signed-in pages either;
+   cards keep their thin line so they still read as cards. See styles.css. */
+:root{--app-bg:#fff}
+.app-top{background:rgba(255,255,255,.92)}

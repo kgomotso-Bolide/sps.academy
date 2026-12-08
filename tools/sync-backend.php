@@ -112,6 +112,10 @@ $shared = [
     // The study tutor, 16 Nov 2026. lib/chrome.php links tutor.php where
     // lib/brand.php has 'tutor'; learner-nav.js loads tutor.js on module pages.
     'tutor.php', 'tutor.js', 'lib/tutor.php',
+    // 30 Nov 2026: Claude answers, off unless the server config switches it on (see the file).
+    'lib/tutor_claude.php',
+    // 8 Dec 2026: the paid AI Tutor tab and its admin page; shown where lib/brand.php has 'ai_tutor'.
+    'ai-tutor.php', 'admin-ai-tutor.php',
     // 18 Nov 2026: the guided tour. Loaded by lib/chrome.php only where brand 'tour' is set.
     'tour.js',
 

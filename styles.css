@@ -2348,3 +2348,34 @@ nav.nav-admin .nav-links a,nav.nav-admin .nav-links .linkish{white-space:nowrap;
 /* The registration band now sits straight under the hero, so the hero's wave
    takes the band's dark colour instead of white (8 Dec 2026). */
 .hero-curve path{fill:var(--dark)}
+
+/* ===========================================================================
+   PURE WHITE (8 Dec 2026, Kgomotso): "the website is to have pure white
+   background — these pastel colours make the site feel dated and remove a sense
+   of vibrancy and urgency." The cream sections, the pale-green header and the
+   pale orange/green tints all become white. Where a tint was the only thing
+   marking a box out, it now gets a thin line instead; hovers use an orange
+   outline. The brand orange and green stay as they are (buttons, text, lines).
+   Neutral grey progress tracks (.gaptrack) are not pastel and stay.
+   =========================================================================== */
+:root{--bg-soft:#fff;--header:#fff;--orange-tint:#fff;--green-tint:#fff}
+.accredited-feature{background:#fff}
+.btn-white:hover{background:#fff;box-shadow:inset 0 0 0 1.5px var(--orange)}
+.btn-soft{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.btn-soft:hover{background:#fff;border-color:var(--orange);color:var(--orange-deep)}
+.section-soft{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+/* Boxes that only stood out by their tint: a thin line now. */
+.feat .ico,.module-num,.dcard .fic{border:1.5px solid var(--orange)}
+.feat:nth-child(2) .ico{border-color:var(--green)}
+.prefill-note,.sg-rec.accred,.pm-import,.nb-card.is-pinned{border:1px solid var(--orange)}
+.pm-done,.qz-result-pass,.qz-topic-passed,.box-note,.reg-present,.cls-state-held,.adm-role-tr,.qz-choice-static.qz-right{border:1px solid var(--green)}
+.form input,.form textarea,.sg-card input,.prog-bar,.nqf-step,.sg-lv,.my-empty,.my-live-room,.adm-off,.qz-question,.read-body,
+.qz-topic-open,.qz-topic-spent,.cls-state-online,.reg-note[readonly],.my-add,.fl-none,.pg-stats div,.nb-rooms,.lesson .ltag,
+.instructor img.logo{border:1px solid var(--line)}
+.su-course:has(input:checked){box-shadow:inset 0 0 0 1.5px var(--orange)}
+/* Hovers that were a tint: an orange outline instead. */
+.btn-ghost:hover,.module-head:hover,.lesson:hover,.lesson-link:hover,.ptable tbody tr:hover,.my-mod:hover,.qz-choice-pick:hover,
+.tr-course:hover,.sc-links a:hover,.read-open:hover,.topic-next a:hover,.qz-topic .qz-choice:hover,.fl-row:hover,.pg-jump a:hover,
+.pg-back:hover,.my-next:hover{background:#fff;box-shadow:inset 0 0 0 1.5px var(--orange)}
+/* Visually hidden, still read by screen readers (the homepage h1 since 8 Dec 2026). */
+.vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}

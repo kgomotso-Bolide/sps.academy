@@ -370,6 +370,10 @@
           n.appendChild(rv); return n;
         case 'next':
           n = el('a', 'tt-next'); n.href = b.href; n.appendChild(el('b', '', b.title)); n.appendChild(el('span', '', b.sub)); return n;
+        case 'sources':   // 30 Nov 2026: where a Claude answer came from, one link a passage
+          n = el('div', 'tt-srcs');
+          (b.items || []).forEach(function (src) { var l = sourceLink(src); if (l) { n.appendChild(l); n.appendChild(document.createTextNode(' ')); } });
+          return n;
       }
       return null;
     }
@@ -494,6 +498,7 @@
       var body = new URLSearchParams();
       body.set('q', q); body.set('course', opts.course); body.set('module', opts.module || state.module || '');
       body.set('topic', topicNow()); body.set('_token', opts.token());
+      if (opts.mode) body.set('mode', opts.mode);   // 'ai': the paid AI Tutor (ai-tutor.php)
       body.set('lastq', state.lastq); body.set('seen', state.seen.join(',')); body.set('avoid', state.avoid.join(','));
       fetch('tutor.php', { method: 'POST', credentials: 'same-origin', headers: { 'Accept': 'application/json' }, body: body })
         .then(function (r) { return r.json().catch(function () { return { ok: false, message: 'Something went wrong. Try again.' }; }); })
@@ -649,7 +654,7 @@
   var SPSTutor = {
     /** tutor.php */
     inline: function (host) {
-      var c = Chat(host, { course: host.dataset.course, module: host.dataset.module,
+      var c = Chat(host, { course: host.dataset.course, module: host.dataset.module, mode: host.dataset.mode || '',
                            token: function () { return host.dataset.token; } });
       c.greet();
       return c;

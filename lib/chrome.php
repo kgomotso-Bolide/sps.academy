@@ -246,6 +246,12 @@ function chrome_app_shell(array $o): void
     if (brand_has('tutor')) {
         array_splice($items, 3, 0, [['tutor', 'tutor', 'Tutor',
             '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5M12 16.5h.01"/>']]);
+        /* The paid AI Tutor, where 'ai_tutor' is on (8 Dec 2026). Shown to everyone:
+           a learner without access gets the page that says what it is and how to get it. */
+        if (brand_has('ai_tutor')) {
+            array_splice($items, 4, 0, [['ai-tutor', 'ai-tutor', 'AI Tutor',
+                '<path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>']]);
+        }
     }
     chrome_shell_frame($items, $here, 'dashboard', $foot, 'notices', 'me', 'Your learning', 'learner');
 }
@@ -281,6 +287,8 @@ function chrome_staff_shell(array $o): void
         $items[] = ['admin-progress', 'admin-progress', 'Progress',      $i['chart']];
         $items[] = ['admin-users',    'admin-users',    'Accounts',      $i['users']];
         $items[] = ['admin-rpl',      'rpl',            'RPL',           $i['cert']];
+        /* 8 Dec 2026: who has the paid AI Tutor. Admins only: it is a billing decision. */
+        if (brand_has('ai_tutor')) $items[] = ['admin-ai-tutor', 'ai-tutor', 'AI Tutor', $i['score']];
     } else {
         $items[] = 'Learners';
         $items[] = ['trainer', 'trainer', 'My learners', $i['users']];

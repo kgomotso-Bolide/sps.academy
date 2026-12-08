@@ -24,6 +24,7 @@ require __DIR__ . '/lib/learner.php';
 require __DIR__ . '/lib/curriculum.php';
 require __DIR__ . '/lib/rpl.php';
 require __DIR__ . '/lib/tutor.php';
+require __DIR__ . '/lib/tutor_claude.php';
 require __DIR__ . '/lib/chrome.php';
 
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
@@ -58,14 +59,18 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 
     /* The conversation so far, as the browser holds it: the last question (for
        "tell me more"), passages already shown, quiz points already asked. */
+    /* The paid AI Tutor (ai-tutor.php) sends mode=ai: Claude answers, for those allowed. */
+    $ai = (string) ($_POST['mode'] ?? '') === 'ai';
+    if ($ai && !ai_tutor_allowed($me)) $j(['ok' => false, 'error' => 'ai', 'message' => "The AI Tutor isn't switched on for your account. The free Tutor is still yours to use."], 403);
+
     $ints = static fn(string $k): array => array_slice(array_values(array_filter(array_map('intval',
         explode(',', (string) ($_POST[$k] ?? ''))), fn($n) => $n >= 0)), 0, 200);
     $r = tutor_answer(['q' => $q, 'course' => $course, 'module' => $module, 'topic' => $topic,
                        'uid' => (int) $me['id'], 'first' => (string) $me['first_name'],
                        'lastq' => mb_substr(trim((string) ($_POST['lastq'] ?? '')), 0, TUTOR_MAX_Q),
-                       'seen' => $ints('seen'), 'avoid' => $ints('avoid')]);
+                       'seen' => $ints('seen'), 'avoid' => $ints('avoid'), 'ai' => $ai]);
     /* What was asked about, never the words. */
-    audit('tutor.asked', 'users', (int) $me['id'], $r['intent'] . ' · ' . $course . ($module !== '' ? ' ' . $module : ''));
+    audit('tutor.asked', 'users', (int) $me['id'], ($ai ? 'ai · ' : '') . $r['intent'] . ' · ' . $course . ($module !== '' ? ' ' . $module : ''));
     $j(['ok' => true] + $r);
 }
 
@@ -73,6 +78,13 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 
 $me = require_user();
 if (!brand_has('tutor')) { header('Location: ' . (brand_has('app_shell') ? 'dashboard' : 'my'), true, 303); exit; }
+
+/* Two pages, one file: tutor (free, answers from the material) and ai-tutor
+   (paid, Claude writes the answers; ai-tutor.php defines AI_TUTOR_PAGE). */
+$AI = defined('AI_TUTOR_PAGE');
+if ($AI && !brand_has('ai_tutor')) { header('Location: tutor', true, 303); exit; }
+$allowed = $AI ? ai_tutor_allowed($me) : true;
+$page = $AI ? 'ai-tutor' : 'tutor';
 
 $staff = in_array($me['role'], ['admin', 'trainer'], true);
 $courses = [];
@@ -87,29 +99,54 @@ if (!isset($courses[$course])) $course = (string) (array_key_first($courses) ?? 
 $module = strtoupper((string) ($_GET['m'] ?? ''));
 $mods = $course !== '' ? curriculum_modules($course) : [];
 if (!isset($mods[$module])) $module = '';
+$row = $AI && !$staff ? ai_tutor_row((int) $me['id']) : null;
+$used = $AI && $allowed ? tutor_claude_used((int) $me['id']) : 0;
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tutor — <?= e(brand('academy')) ?></title>
+<title><?= $AI ? 'AI Tutor' : 'Tutor' ?> — <?= e(brand('academy')) ?></title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="<?= e(asset('styles.css')) ?>">
 </head>
 <body>
-<?php chrome_nav('learner', ['active' => 'tutor', 'admin' => $me['role'] === 'admin', 'trainer' => $me['role'] === 'trainer']); ?>
+<?php chrome_nav('learner', ['active' => $page, 'admin' => $me['role'] === 'admin', 'trainer' => $me['role'] === 'trainer']); ?>
 
 <main class="dash tutor-page">
   <header class="dash-title">
-    <h1>Your study <span>tutor</span></h1>
-    <p>Ask about anything in your course. Answers come from your course material, with the topic they came from.</p>
+    <?php if ($AI): ?>
+      <h1>Your <span>AI</span> tutor</h1>
+      <p>Explains your course in plain words, gives worked examples and answers follow-up questions, by text or by voice. It works from your course material, and shows you where each answer came from.</p>
+    <?php else: ?>
+      <h1>Your study <span>tutor</span></h1>
+      <p>Ask about anything in your course. Answers come from your course material, with the topic they came from.</p>
+    <?php endif; ?>
   </header>
 
-  <?php if (!$courses): ?>
+  <?php if ($AI && !$allowed): ?>
+    <section class="ait-offer">
+      <span class="pill">Paid add-on</span>
+      <h2>A tutor that explains, not just quotes</h2>
+      <ul class="ait-list">
+        <li>Explanations written for you, in plain words, from your own course material</li>
+        <li>Worked examples set in a South African workplace</li>
+        <li>"Simpler", "tell me more" and "what's the difference?" as often as you need</li>
+        <li>Talk to it and hear the answer, on your phone or computer</li>
+        <li>Up to <?= (int) tutor_claude_cap() ?> questions a month</li>
+      </ul>
+      <?php if ($row !== null && (string) $row['ends_on'] < ai_tutor_today()): ?>
+        <p class="ait-ended">Your AI Tutor access ended on <?= e(date('j F Y', strtotime((string) $row['ends_on']))) ?>.</p>
+      <?php endif; ?>
+      <p>To add it to your account, ask the academy. Once it is switched on, this page becomes your AI Tutor.</p>
+      <p class="ait-act"><a class="btn btn-primary" href="contact?course=<?= rawurlencode('AI Tutor') ?>">Ask for the AI Tutor</a>
+         <a class="btn btn-ghost" href="tutor">Use the free Tutor</a></p>
+    </section>
+  <?php elseif (!$courses): ?>
     <p class="dash-muted">You're not on a course yet. <a href="<?= brand_has('app_shell') ? 'dashboard' : 'my' ?>">Choose one first</a>, then come back.</p>
   <?php else: ?>
-    <form class="tutor-scope" method="get" action="tutor">
+    <form class="tutor-scope" method="get" action="<?= $page ?>">
       <label>Course
         <select name="c" onchange="this.form.m.value='';this.form.submit()">
           <?php foreach ($courses as $s => $t): ?><option value="<?= e($s) ?>"<?= $s === $course ? ' selected' : '' ?>><?= e($t) ?></option><?php endforeach; ?>
@@ -124,11 +161,23 @@ if (!isset($mods[$module])) $module = '';
       <noscript><button class="btn btn-primary btn-sm">Go</button></noscript>
     </form>
 
+    <?php if ($AI): ?>
+      <p class="ait-meter"><?= (int) $used ?> of <?= (int) tutor_claude_cap() ?> AI answers used this month<?php
+        if ($row !== null) echo ' · access until ' . e(date('j F Y', strtotime((string) $row['ends_on']))); ?></p>
+    <?php endif; ?>
+
     <div id="tutor" class="tutor-inline"
-         data-course="<?= e($course) ?>" data-module="<?= e($module) ?>"
+         data-course="<?= e($course) ?>" data-module="<?= e($module) ?>"<?= $AI ? ' data-mode="ai"' : '' ?>
          data-token="<?= e(csrf_token()) ?>" data-first="<?= e((string) $me['first_name']) ?>"></div>
 
-    <p class="tutor-note">The tutor works from your course material only, and won't give answers to topic checks, workbooks or the final assessment. Your questions are not saved.</p>
+    <p class="tutor-note">The tutor works from your course material only, and won't give answers to topic checks, workbooks or the final assessment. <?php
+      /* DRAFT wording for the AI Tutor, pending Kgomotso (POPIA). */
+      echo $AI
+        ? 'Your questions are not saved here. To write each answer, your question and the matching course material are sent to Anthropic, the company that makes the Claude AI model.'
+        : 'Your questions are not saved.'; ?></p>
+    <?php if (!$AI && brand_has('ai_tutor')): ?>
+      <p class="tutor-note">Want explanations written for you, with worked examples? <a href="ai-tutor">Try the AI Tutor</a>.</p>
+    <?php endif; ?>
   <?php endif; ?>
 </main>
 

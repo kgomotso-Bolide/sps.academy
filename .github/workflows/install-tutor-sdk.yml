@@ -1,0 +1,80 @@
+# Installs the Anthropic PHP library that the study tutor's Claude answers
+# need (lib/tutor_claude.php), as ONE file: private/anthropic-sdk.phar.
+#
+# Once per HOSTING ACCOUNT, not per deploy and not per academy: every academy
+# on centenarynetworks.com shares this account's ~/private, so they share the
+# one copy. Re-run only to move to new library versions (change
+# tools/tutor-sdk/composer.lock first).
+#
+# It writes one file outside the web root and touches nothing else: no site
+# folder, no config. Installing it switches nothing on; the server config's
+# 'tutor_provider' => 'claude' does that.
+name: Install the tutor's Claude library
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: build and check the file, upload nothing"
+        type: boolean
+        default: true
+
+concurrency:
+  group: install-tutor-sdk
+  cancel-in-progress: false
+
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build the library from the pinned versions
+        working-directory: tools/tutor-sdk
+        run: |
+          set -euo pipefail
+          php -v | head -1
+          composer --version
+          composer install --no-dev --optimize-autoloader --no-interaction --no-progress
+          php -d phar.readonly=0 build-phar.php
+          # Prove it loads, from the phar, before anything is uploaded.
+          php -r '$a = "phar://" . getcwd() . "/anthropic-sdk.phar/vendor/autoload.php"; require $a;
+                  $c = new Anthropic\Client(apiKey: "test", openTelemetry: false);
+                  echo "loads: ", get_class($c->messages), "\n";'
+          sha256sum anthropic-sdk.phar
+
+      - name: Check the credentials and the pinned host key
+        env:
+          FTP_SERVER: ${{ secrets.SPS_FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.SPS_FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.SPS_FTP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          [ -n "$FTP_SERVER" ] && [ -n "$FTP_USERNAME" ] && [ -n "$FTP_PASSWORD" ] || { echo "::error::SPS_FTP_* secrets missing"; exit 1; }
+          FTP_SERVER="$(printf '%s' "$FTP_SERVER" | tr -d '[:space:]')"
+          ssh-keygen -F "$FTP_SERVER" -f .github/known_hosts >/dev/null || { echo "::error::SPS_FTP_SERVER is not pinned in .github/known_hosts"; exit 1; }
+          echo "Credentials present; host key pinned."
+
+      - name: Install lftp and sshpass
+        if: ${{ inputs.dry_run == false }}
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp sshpass
+
+      - name: Upload to private/ (outside the web root)
+        if: ${{ inputs.dry_run == false }}
+        env:
+          SSHPASS: ${{ secrets.SPS_FTP_PASSWORD }}
+          FTP_SERVER: ${{ secrets.SPS_FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.SPS_FTP_USERNAME }}
+        run: |
+          set -euo pipefail
+          FTP_SERVER="$(printf '%s' "$FTP_SERVER" | tr -d '[:space:]')"
+          # Uploaded under a temporary name and then renamed, so a tutor
+          # request never loads a half-written file.
+          lftp -c "set sftp:connect-program 'sshpass -e ssh -a -x -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$GITHUB_WORKSPACE/.github/known_hosts';
+                   set net:max-retries 5; set net:timeout 120;
+                   open -u '$FTP_USERNAME','' sftp://$FTP_SERVER;
+                   mkdir -p -f private;
+                   put -O private tools/tutor-sdk/anthropic-sdk.phar -o anthropic-sdk.phar.uploading;
+                   rm -f private/anthropic-sdk.phar;
+                   mv private/anthropic-sdk.phar.uploading private/anthropic-sdk.phar;
+                   cls -l private/anthropic-sdk.phar"
