@@ -48,7 +48,8 @@ function install_tables(): array
             'course_links', 'class_links', 'logbook_entries',
             'poe_submissions', 'quiz_attempt_grants',
             'notices', 'poe_files',
-            'rpl_claims', 'rpl_credits', 'rpl_standard', 'ai_tutor_access'];
+            'rpl_claims', 'rpl_credits', 'rpl_standard', 'ai_tutor_access',
+            'job_applications'];
 }
 
 /** Which of the expected tables are not there yet. */

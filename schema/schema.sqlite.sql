@@ -527,3 +527,26 @@ CREATE TABLE IF NOT EXISTS ai_tutor_access (
   granted_by  INTEGER REFERENCES users (id)
 );
 CREATE UNIQUE INDEX IF NOT EXISTS uq_aitutor_user ON ai_tutor_access (tenant_id, user_id);
+
+-- job_applications (8 Dec 2026): job seekers who sent their details and CV from
+-- the Careers page. CV in private/cv-files under a random name. See lib/careers.php.
+CREATE TABLE IF NOT EXISTS job_applications (
+  id              INTEGER PRIMARY KEY AUTOINCREMENT,
+  tenant_id       INTEGER NOT NULL REFERENCES tenants (id),
+  full_name       TEXT    NOT NULL,
+  email           TEXT    NOT NULL,
+  phone           TEXT,
+  role_wanted     TEXT,
+  location        TEXT,
+  message         TEXT,
+  disk_name       TEXT    NOT NULL,
+  original_name   TEXT    NOT NULL,
+  mime_type       TEXT    NOT NULL,
+  size_bytes      INTEGER NOT NULL,
+  policy_version  TEXT    NOT NULL,
+  consent_at      TEXT    NOT NULL,
+  ip_hash         TEXT,
+  created_at      TEXT    NOT NULL,
+  purge_after     TEXT    NOT NULL
+);
+CREATE INDEX IF NOT EXISTS ix_jobapp_tenant ON job_applications (tenant_id, created_at);

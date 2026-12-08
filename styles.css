@@ -2384,3 +2384,5 @@ nav.nav-admin .nav-links a,nav.nav-admin .nav-links .linkish{white-space:nowrap;
 .no-vacancies{max-width:720px;border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:14px;padding:30px 32px;background:#fff}
 .no-vacancies h3{font-size:22px;margin:0 0 10px;color:var(--ink)}
 .no-vacancies p{color:var(--ink-soft);line-height:1.7;margin:0 0 22px}
+.careers-form{max-width:760px}
+.careers-form .opt{font-weight:400;color:var(--ink-soft)}

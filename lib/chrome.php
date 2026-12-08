@@ -289,6 +289,8 @@ function chrome_staff_shell(array $o): void
         $items[] = ['admin-rpl',      'rpl',            'RPL',           $i['cert']];
         /* 8 Dec 2026: who has the paid AI Tutor. Admins only: it is a billing decision. */
         if (brand_has('ai_tutor')) $items[] = ['admin-ai-tutor', 'ai-tutor', 'Claude AI Tutor', $i['score']];
+        /* 8 Dec 2026: job seekers' CVs from the Careers page. Admins only: personal files. */
+        if (brand_has('careers')) $items[] = ['admin-careers', 'admin-careers', 'Careers', $i['users']];
     } else {
         $items[] = 'Learners';
         $items[] = ['trainer', 'trainer', 'My learners', $i['users']];
