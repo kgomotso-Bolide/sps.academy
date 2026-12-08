@@ -102,6 +102,8 @@ return [
      learners an admin switches on (Administration > AI Tutor). '1' = per learner,
      'all' = every learner (the company pays). See lib/tutor_claude.php. */
   'ai_tutor' => '1',
+  /* 8 Dec 2026: the Careers page (careers.html), in the top menu of the PHP pages too. */
+  'nav_extra' => ['careers' => 'Careers'],
   /* The guided tour of the signed-in area (18 Nov 2026): Skip tour / Back / Next,
      once on first arrival, replayed from "Take the tour". See tour.js. */
   'tour' => '1',
