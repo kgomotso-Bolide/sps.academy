@@ -2309,3 +2309,28 @@ nav.nav-admin .nav-links a,nav.nav-admin .nav-links .linkish{white-space:nowrap;
 .hp-link:hover{text-decoration:underline}
 .hp-strip{max-width:1020px;margin:26px auto 0;padding:18px 24px;border-left:5px solid var(--orange);background:#fff;border-radius:0 12px 12px 0;font-size:15.5px;line-height:1.65;color:var(--ink)}
 @media(max-width:820px){.hp{padding:52px 0}.hp-grid{grid-template-columns:1fr}}
+/* ONE HIGHLIGHT STYLE (8 Dec 2026, Kgomotso: "Anything that needs to be
+   highlighted or circled, let's try and not use different colours", with
+   oneearth.org's topic tags as the example). Every label, tag and badge is an
+   outlined pill in this site's ink: no fill, no second colour. Buttons keep the
+   brand colour; only highlights changed. Kept LAST so it wins over the rules above;
+   the same block is in every academy's styles.css. */
+.accredited-feature .badge,.tag-new,.acc-badge,.acc-badge.local,.acc-badge.intl,
+.pill,.pill.done,.pill.going,.lesson .ltag,.nb-pin,.topic-w,.sg-rpl .rpl-flag,
+.ccard-prov .fr,.ccard-prov .fr.part,.reg-chip{
+  background:transparent;color:var(--ink);border:1px solid var(--ink);border-radius:999px}
+.course-band-label .tag{color:var(--ink)}
+.course-band-label.accred-bar{background:transparent;border:1.5px solid var(--ink);border-radius:999px}
+.course-band-label.accred-bar .tag{color:var(--ink)}
+/* On the dark course hero the same pill is drawn in white. */
+.chero .tags span,.chero .tags span.accred,.intake-tag{
+  background:transparent;color:#fff;border:1px solid rgba(255,255,255,.85);border-radius:999px}
+/* Highlighted callouts follow the same rule: one edge colour, the ink (white on
+   the dark panels), no second accent. Green that means "done" (ticks, progress,
+   saved) is a status, not a highlight, and stays. */
+.rpl-quote,.sg-card.sg-rpl{border-left-color:var(--ink)}
+.c-rplnote,.sg-assure{border-left-color:rgba(255,255,255,.85)}
+.c-rplnote a,.acc-pop a{color:inherit}
+.accred-note .lbl,.sg-assure .lbl{color:#fff}
+.instructor .role,.statrow .s-num{color:var(--ink)}
+.learn li svg{color:var(--ink)}

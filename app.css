@@ -536,3 +536,14 @@ body:has(> .app-side) label.reg-radio:not(:has(.reg-dot)) input{position:static;
 .app-top ~ .chero{padding:40px 0 44px;margin:6px 34px 0;border-radius:24px}
 .app-top ~ .chero .wrap{max-width:1180px}
 @media(max-width:900px){.app-top ~ .chero{margin:6px 14px 0;padding:30px 0 34px;border-radius:18px}}
+
+/* ONE HIGHLIGHT STYLE (8 Dec 2026, Kgomotso): labels are an outlined pill in the
+   ink, no fill and no second colour, as on the public pages (see the end of
+   styles.css). Kept LAST so it wins over the rules above. */
+.dn-topic,.bd-pill{background:transparent;color:var(--app-ink);border:1px solid var(--app-ink);border-radius:999px}
+.sk-fold > summary span{color:var(--app-ink);border-color:var(--app-ink)}
+/* On photographs and the coloured banner: the same pill in white. */
+.mcard-state,.mcard-done .mcard-state,.mcard-part .mcard-state{background:rgba(0,0,0,.5);color:#fff;border:1px solid rgba(255,255,255,.85)}
+.ac-chips span{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.85)}
+.sk-kicker em,.sk-start{background:transparent;color:var(--app-ink);border:1px solid var(--app-ink);border-radius:999px}
+.sk-start{padding:3px 9px}
