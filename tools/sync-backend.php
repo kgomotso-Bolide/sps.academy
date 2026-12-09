@@ -116,6 +116,9 @@ $shared = [
     'lib/tutor_claude.php',
     // 8 Dec 2026: the paid AI Tutor tab and its admin page; shown where lib/brand.php has 'ai_tutor'.
     'ai-tutor.php', 'admin-ai-tutor.php',
+    // 8 Dec 2026: the job seekers' CV form and Administration > Careers; shown where lib/brand.php has 'careers'.
+    // careers.html is NOT here: like every .html it carries the site's own chrome and company name.
+    'lib/careers.php', 'careers-apply.php', 'careers-cv.php', 'admin-careers.php',
     // 18 Nov 2026: the guided tour. Loaded by lib/chrome.php only where brand 'tour' is set.
     'tour.js',
 
