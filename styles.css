@@ -2386,3 +2386,13 @@ nav.nav-admin .nav-links a,nav.nav-admin .nav-links .linkish{white-space:nowrap;
 .no-vacancies p{color:var(--ink-soft);line-height:1.7;margin:0 0 22px}
 .careers-form{max-width:760px}
 .careers-form .opt{font-weight:400;color:var(--ink-soft)}
+/* Whole-photo hero (10 Dec 2026, Kgomotso): "show the mountain, don't chop the
+   image". The band takes the photograph's own shape (1200 x 644) under the
+   fixed nav, so nothing is cropped, and there is no dark wash or curve over it.
+   Used on the SPS homepage only (class hero-full). */
+.hero.hero-full{padding-top:69px;background:#fff}
+.hero-full .hero-photo{position:relative;inset:auto;width:100%;aspect-ratio:1200/644;background-size:100% 100%}
+.hero-full .hero-photo::after{display:none}
+.hero-full .hero-inner{padding:0}
+.hero-full .hero-curve{display:none}
+@media (max-width:900px){.hero.hero-full{padding-top:65px}}

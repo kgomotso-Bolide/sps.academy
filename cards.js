@@ -8,7 +8,6 @@
     ["Engineering Candidacy Programme","engineering-candidacy","images/course-engineering-candidacy-v5.jpg","0% 50%"],
     ["AI & Software Development","ai-software-development","images/course-ai-software-development-v5.jpg","0% 50%"],
     ["Procurement Skills","procurement","images/course-procurement-v5.jpg","0% 50%"],
-    ["AI Fundamentals for the Workplace","ai-fundamentals","images/course-ai-fundamentals-v5.jpg","0% 50%"],
     ["AI Tools for Productivity","ai-tools-productivity","images/course-ai-tools-productivity-v5.jpg","0% 50%"],
     ["Responsible & Ethical AI Use","responsible-ai","images/course-responsible-ai-v5.jpg","0% 50%"],
     ["AI for Leaders & Managers","ai-leaders","images/course-ai-leaders-v5.jpg","0% 50%"],
