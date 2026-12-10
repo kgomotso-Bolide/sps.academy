@@ -105,6 +105,9 @@ return [
   /* 8 Dec 2026: the Careers page (careers.html), in the top menu of the PHP pages too. */
   /* 8 Dec 2026: job seekers send a CV (careers-apply.php); HR reads them in Administration > Careers. */
   'careers' => '1',
+  /* 10 Dec 2026 (Kgomotso, on the call): the two Software Developer certificates
+     open for self sign-up, with a registration block on the homepage. */
+  'self_enrol_extra' => ['software-developer', 'ai-software-developer'],
   'nav_extra' => ['careers' => 'Careers'],
   /* The guided tour of the signed-in area (18 Nov 2026): Skip tour / Back / Next,
      once on first arrival, replayed from "Take the tour". See tour.js. */
