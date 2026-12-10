@@ -262,12 +262,9 @@
   window.ACADEMY_CURRICULA = window.ACADEMY_CURRICULA || {};
   window.ACADEMY_CURRICULA["procurement-officer"] = {
     slug: "procurement-officer",
-    title: "Procurement Officer",
-    /* A non-accredited short course since 26 Oct 2026 (Kgomotso): the full
-       certificate's accreditation has expired. module.html reads this flag and
-       stops printing NQF levels, credits, registered codes and the EISA. The
-       figures below stay so the self-check still guards the source data. */
-    shortCourse: true,
+    title: "Occupational Certificate: Procurement Officer",
+    /* Accredited again, 10 Dec 2026 (Kgomotso): NQF 5, 180 credits, SAQA 111445.
+       It was a non-accredited short course from 26 Oct to 10 Dec 2026. */
     saqa: "111445",
     curriculum: "332302-001-01-00",
     short: "Procurement Officer",

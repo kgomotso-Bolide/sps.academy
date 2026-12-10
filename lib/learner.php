@@ -98,10 +98,10 @@ function learner_catalogue(): array
            NOT the same thing as 'procurement' below, which is the customised
            skills course — they are told apart by slug everywhere. */
         'procurement-officer' => [
-            'title'   => 'Procurement Officer',
-            'note'    => 'A short course, not an accredited qualification',
+            'title'   => 'Occupational Certificate: Procurement Officer',
+            'note'    => 'NQF 5 · 180 credits · SAQA 111445',
             'tracked' => true,
-            'assessed' => 'this short course is not accredited, so it does not lead to a registered qualification',
+            'assessed' => 'the qualification is awarded by the QCTO after the EISA',
         ],
         /* Added 23 Sep 2026 as the third accredited qualification (Skills
            Programme 1 of the FETC). Listed as a NON-ACCREDITED SHORT COURSE
