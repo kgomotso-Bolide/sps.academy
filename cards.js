@@ -3,29 +3,29 @@
   var CARDS=[
     ["Occupational Certificate: Project Manager","project-management","images/course-project-management-v5.jpg","0% 50%"],
     ["Procurement Officer","procurement-officer","images/course-procurement-officer-v5.jpg","0% 50%"],
-    ["AI & New Venture Creation","new-venture","images/course-ai-new-venture.jpg","50% 20%"], // before NVC: the match is "title contains", first hit wins
+    ["AI & New Venture Creation","new-venture","images/course-ai-new-venture-v5.jpg","0% 50%"], // before NVC: the match is "title contains", first hit wins
     ["New Venture Creation","new-venture-creation","images/course-new-venture-creation-v5.jpg","0% 50%"],
     ["Engineering Candidacy Programme","engineering-candidacy","images/course-engineering-candidacy-v5.jpg","0% 50%"],
     ["AI & Software Development","ai-software-development","images/course-ai-software-development-v5.jpg","0% 50%"],
-    ["Procurement Skills","procurement","images/course-procurement-v3.jpg","50% 50%"],
+    ["Procurement Skills","procurement","images/course-procurement-v5.jpg","0% 50%"],
     ["AI Fundamentals for the Workplace","ai-fundamentals","images/course-ai-fundamentals-v5.jpg","0% 50%"],
     ["AI Tools for Productivity","ai-tools-productivity","images/course-ai-tools-productivity-v5.jpg","0% 50%"],
     ["Responsible & Ethical AI Use","responsible-ai","images/course-responsible-ai-v5.jpg","0% 50%"],
     ["AI for Leaders & Managers","ai-leaders","images/course-ai-leaders-v5.jpg","0% 50%"],
-    ["Deploying TinyML","deploying-tinyml","images/course-deploying-tinyml-v3.jpg","50% 50%"],
-    ["Fundamentals of TinyML","fundamentals-tinyml","images/course-fundamentals-tinyml-v3.jpg","50% 50%"],
-    ["AI Strategy for Business Leaders","ai-strategy","1542744173-8e7e53415bb0"],
+    ["Deploying TinyML","deploying-tinyml","images/course-deploying-tinyml-v5.jpg","0% 50%"],
+    ["Fundamentals of TinyML","fundamentals-tinyml","images/course-fundamentals-tinyml-v5.jpg","0% 50%"],
+    ["AI Strategy for Business Leaders","ai-strategy","images/course-ai-strategy-v5.jpg","0% 50%"],
     ["AI in Medicine: Foundations","ai-medicine-foundations","images/course-ai-medicine-foundations-v5.jpg","0% 50%"],
-    ["AI Ethics in Business","ai-ethics-business","1488229297570-58520851e868"],
-    ["AI in Action: Organizational Strategy","ai-in-action","images/course-ai-in-action.jpg"],
+    ["AI Ethics in Business","ai-ethics-business","images/course-ai-ethics-business-v5.jpg","0% 50%"],
+    ["AI in Action: Organizational Strategy","ai-in-action","images/course-ai-in-action-v5.jpg","0% 50%"],
     ["Cybersecurity","cybersecurity","images/course-cybersecurity-v5.jpg","0% 50%"],
-    ["AI in Medicine: Natural Language","ai-medicine-nlp","1518186285589-2f7649de83e0"],
-    ["Computer Science for Lawyers","cs-for-lawyers","images/course-cs-for-lawyers-v3.jpg","50% 50%"],
-    ["AI Essentials for Business","ai-essentials-business","1454165804606-c3d57bc86b40"],
-    ["Agentic AI Foundations","agentic-ai","images/course-agentic-ai-v3.jpg","50% 50%"],
-    ["Competing in the Age of AI","competing-age-ai","images/course-competing-age-ai.jpg","50% 25%"],
-    ["Leadership in Emerging Technology","leadership-emerging-tech","1521737604893-d14cc237f11d"],
-    ["AI in Medicine: Biomedical Signal","ai-medicine-signal","1559757148-5c350d0d3c56"]
+    ["AI in Medicine: Natural Language","ai-medicine-nlp","images/course-ai-medicine-nlp-v5.jpg","0% 50%"],
+    ["Computer Science for Lawyers","cs-for-lawyers","images/course-cs-for-lawyers-v5.jpg","0% 50%"],
+    ["AI Essentials for Business","ai-essentials-business","images/course-ai-essentials-business-v5.jpg","0% 50%"],
+    ["Agentic AI Foundations","agentic-ai","images/course-agentic-ai-v5.jpg","0% 50%"],
+    ["Competing in the Age of AI","competing-age-ai","images/course-competing-age-ai-v5.jpg","0% 50%"],
+    ["Leadership in Emerging Technology","leadership-emerging-tech","images/course-leadership-emerging-tech-v5.jpg","0% 50%"],
+    ["AI in Medicine: Biomedical Signal","ai-medicine-signal","images/course-ai-medicine-signal-v5.jpg","0% 50%"]
   ];
   // An id with a slash is a photo of our own under images/; anything else is an Unsplash id.
   // The optional 4th item is background-position: the card is a wide 2:1 crop, so a photo with a person
