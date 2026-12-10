@@ -2410,3 +2410,12 @@ nav.nav-admin .nav-links a,nav.nav-admin .nav-links .linkish{white-space:nowrap;
 .hero.hero-full{padding-top:0;height:100vh;height:100svh;min-height:520px}
 .hero-full .hero-photo{position:absolute;inset:69px 0 0 0;width:auto;aspect-ratio:auto;background-size:cover;background-position:center 30%}
 @media (max-width:900px){.hero.hero-full{padding-top:0}.hero-full .hero-photo{top:65px}}
+/* 10 Dec 2026: the four registration blocks use the full width of the dark band,
+   so the text wraps less and the band is shorter; more air between and around them. */
+.intake{padding:64px 0}
+.intake .wrap.intake-row{max-width:1640px;padding:0 48px;gap:56px}
+.intake-row .intake-body p{max-width:none}
+.intake-row .btn-row{display:flex;flex-wrap:wrap;gap:10px}
+.intake-row .btn-row .btn{padding:12px 20px;font-size:14px}
+@media (min-width:901px) and (max-width:1240px){.intake .wrap.intake-row{padding:0 32px;gap:40px}}
+@media (max-width:900px){.intake .wrap.intake-row{padding:0 22px;gap:44px}}
