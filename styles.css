@@ -2398,8 +2398,9 @@ nav.nav-admin .nav-links a,nav.nav-admin .nav-links .linkish{white-space:nowrap;
 @media (max-width:900px){.hero.hero-full{padding-top:65px}}
 /* The two registration blocks side by side (10 Dec 2026, Kgomotso: "a row, not
    a column"). Each block stacks its big figure above its text, as on phones. */
-.intake-row{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.intake-row{display:grid;grid-template-columns:repeat(3,1fr);gap:44px;align-items:start}
 .intake-row .intake-grid{grid-template-columns:1fr;gap:18px}
 .intake-row .intake-when{text-align:left;border-right:0;padding-right:0;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.16)}
 .intake-row h2{font-size:clamp(22px,2.2vw,28px)}
 @media (max-width:900px){.intake-row{grid-template-columns:1fr;gap:40px}}
+@media (min-width:901px) and (max-width:1180px){.intake-row{grid-template-columns:1fr 1fr}}
