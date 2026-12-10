@@ -2419,3 +2419,25 @@ nav.nav-admin .nav-links a,nav.nav-admin .nav-links .linkish{white-space:nowrap;
 .intake-row .btn-row .btn{padding:12px 20px;font-size:14px}
 @media (min-width:901px) and (max-width:1240px){.intake .wrap.intake-row{padding:0 32px;gap:40px}}
 @media (max-width:900px){.intake .wrap.intake-row{padding:0 22px;gap:44px}}
+/* 10 Dec 2026 (Sibusiso): each qualification is ONE compact row — number | title & text |
+   facts | buttons — at normal text sizes, so the band is short. Overrides the 4-column cards above. */
+.intake{padding:44px 0}
+.intake .wrap.intake-row{display:block;max-width:1320px;padding:0 32px}
+.intake-row .intake-grid{display:grid;grid-template-columns:150px 1fr;gap:28px;align-items:center;padding:20px 0;border-top:1px solid rgba(255,255,255,.13)}
+.intake-row .intake-grid:first-child{border-top:0;padding-top:0}
+.intake-row .intake-grid:last-child{padding-bottom:0}
+.intake-row .intake-when{border:0;padding:0;text-align:left}
+.intake-row .intake-eyebrow{font-size:9.5px;margin-bottom:6px}
+.intake-row .intake-day{font-size:44px;line-height:.9}
+.intake-row .intake-mon{font-size:12px;margin-top:5px}
+.intake-row .intake-body{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;grid-template-areas:"tag facts btn" "h2 facts btn" "p facts btn";column-gap:32px;align-items:center}
+.intake-row .intake-tag{grid-area:tag;justify-self:start;font-size:10px;padding:3px 10px;margin-bottom:8px}
+.intake-row h2{grid-area:h2;font-size:19px;margin-bottom:5px}
+.intake-row .intake-body p{grid-area:p;font-size:13.5px;line-height:1.55;margin:0}
+.intake-row .intake-facts{grid-area:facts;margin:0;gap:6px}
+.intake-row .intake-facts li{font-size:11.5px;padding:4px 10px}
+.intake-row .btn-row{grid-area:btn;flex-direction:column;align-items:stretch;gap:8px}
+.intake-row .btn-row .btn{padding:10px 18px;font-size:13.5px;text-align:center;justify-content:center}
+@media (max-width:1000px){.intake-row .intake-body{grid-template-columns:1fr;grid-template-areas:"tag" "h2" "p" "facts" "btn";row-gap:10px}.intake-row .btn-row{flex-direction:row}}
+@media (max-width:600px){.intake-row .intake-grid{grid-template-columns:1fr;gap:12px}}
+@media (min-width:1001px){.intake-row .intake-body{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 170px}}
