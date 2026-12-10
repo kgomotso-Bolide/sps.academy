@@ -2404,3 +2404,9 @@ nav.nav-admin .nav-links a,nav.nav-admin .nav-links .linkish{white-space:nowrap;
 .intake-row h2{font-size:clamp(20px,1.6vw,24px)}
 @media (max-width:900px){.intake-row{grid-template-columns:1fr;gap:40px}}
 @media (min-width:901px) and (max-width:1240px){.intake-row{grid-template-columns:1fr 1fr}}
+/* 10 Dec 2026 (Kgomotso): full-screen hero like airnergize.com — the photo fills the
+   first screen under the menu and the registration band starts below the fold.
+   Overrides the earlier fixed-ratio crop. */
+.hero.hero-full{padding-top:0;height:100vh;height:100svh;min-height:520px}
+.hero-full .hero-photo{position:absolute;inset:69px 0 0 0;width:auto;aspect-ratio:auto;background-size:cover;background-position:center 30%}
+@media (max-width:900px){.hero.hero-full{padding-top:0}.hero-full .hero-photo{top:65px}}

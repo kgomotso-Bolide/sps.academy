@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Course — SPS Academy</title>
 <meta name="description" content="Video-led online courses with downloadable workbooks and resources, open to SPS employees through SPS Academy.">
-<link rel="stylesheet" href="styles.css?v=20261210d">
+<link rel="stylesheet" href="styles.css?v=20261210f">
 </head>
 <body>
 
@@ -570,6 +570,8 @@
              ["SAQA qualification ID",c.qid],["Curriculum code",c.code],
              ["Modules",nMods(c)+" across 3 components"],
              ["Certified by","External assessment (EISA)"]];
+      /* 10 Dec 2026: notional learning hours — 10 per credit, the SAQA rule. Not a calendar duration. */
+      if(+c.credits)facts.splice(2,0,["Notional hours",(+c.credits*10).toLocaleString('en-US')]);
     } else {
       /* 1 Dec 2026: only what is true of every course. Duration, weekly effort, video and PDF counts were demo figures. */
       facts=[["Format",c.mode||"Online"],["Level",c.level||"All levels"],["Modules",String(modules.length)],["Topics",String(nLessons)]];
