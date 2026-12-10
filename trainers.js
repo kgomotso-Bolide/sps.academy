@@ -292,6 +292,7 @@
       org: 'Software Developer, IT Lead and Academies Developer · Centenary Networks',
       creds: 'Diploma in Information Technology (NQF 6) · Four years in software development',
       teaches: [
+        ['ai-fundamentals', 'AI Fundamentals for the Workplace'],
         ['ai-tools-productivity', 'AI Tools for Productivity'],
         ['responsible-ai', 'Responsible & Ethical AI Use'],
         ['ai-leaders', 'AI for Leaders & Managers'],

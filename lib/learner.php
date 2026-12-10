@@ -170,7 +170,7 @@ function learner_catalogue(): array
            record, not by inference from the modules. */
         'ai-software-developer' => [
             'title'   => 'Occupational Certificate: AI Software Developer',
-            'note'    => '209 credits · SAQA 118792',
+            'note'    => 'NQF 4 · 209 credits · SAQA 118792',
             'tracked' => true,
             'admin_only' => true,
             'assessed' => 'the qualification is awarded by the QCTO after the EISA',

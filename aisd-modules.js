@@ -745,7 +745,7 @@
     adminOnly: true,
     saqa: "118792",
     curriculum: "251201-002-00",
-    nqf: null,      // not stated in the pack (NQF 4 is the ENTRY requirement); confirm from SAQA
+    nqf: 4,         // 10 Dec 2026, Kgomotso: NQF 4 (the pack itself does not state it)
     credits: 209,            // the whole qualification
     knowledgeCredits: 86,    // what is studied on the site
     workbooks: true,         // this pack has a learner workbook per knowledge module
