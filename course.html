@@ -342,6 +342,75 @@
      on 16 Sep 2026 — these are the registered module titles and credit values.
      The eight knowledge modules are the ones studied on the site, and their
      topics live in po-modules.js. */
+  /* 10 Dec 2026: Software Developer (SAQA 118707) and AI Software Developer
+     (SAQA 118792). Knowledge modules and credits from sd-modules.js /
+     aisd-modules.js (SECTION 3A); practical module titles from
+     lib/submissions.php (SECTION 3B). Per-practical credits and the work
+     experience module titles are not on the site, so they are not invented:
+     those rows carry no credit value and the workplace part is stated as a total. */
+  const QCTO_SOFTWARE_DEVELOPER=[
+    {c:"Knowledge Modules",cr:66,note:"The theory, assessed per module.",mods:[
+      ["KM-01","Computers and Computing Systems",12],
+      ["KM-02","Desktop and Professional Software to Communicate and Visualise Information",8],
+      ["KM-03","Automated Webscraping as a Data Source",8],
+      ["KM-04","Logical Thinking and Basic Calculations",2],
+      ["KM-05","Computing Theory",2],
+      ["KM-06","Software Development with HTML5, Opensource Frameworks and Libraries",16],
+      ["KM-07","UML as Standard Modelling Language for Software and Systems Development",4],
+      ["KM-08","Obtaining, Querying, Manipulating and Presenting Data with and without MVC",6],
+      ["KM-09","Software Development Life Cycle, Programming Languages, Algorithms and Security",3],
+      ["KM-10","Introduction to Software Developer Governance, Legislation and Ethics",2],
+      ["KM-11","4IR and Future Skills",2],
+      ["KM-12","Design Thinking Principles for Innovation",1]
+    ]},
+    {c:"Practical Modules",cr:89,note:"Applied development work, done under supervision.",mods:[
+      ["PM-01","Use software to communicate and visualise information"],
+      ["PM-02","Use and manage spreadsheets and workbooks"],
+      ["PM-03","Use desktop applications to analyse, visualise and report on data"],
+      ["PM-04","Use a visual analytics platform and visualisation tools to analyse, visualise and report on data"],
+      ["PM-05","Query and massage data"],
+      ["PM-06","Apply logical thinking and maths"],
+      ["PM-07","Apply code to use a software toolkit or platform in the field of study or employment"],
+      ["PM-08","Develop software using HTML5, open-source frameworks and libraries"],
+      ["PM-09","Design and build web applications, desktop graphical user interfaces or mobile apps"],
+      ["PM-10","Use a cloud automation platform to create solutions"],
+      ["PM-11","Develop software using Python"],
+      ["PM-12","Apply the development cycle when developing software"],
+      ["PM-13","Participate in a design thinking for innovation workshop"],
+      ["PM-14","Function ethically and effectively in a team"]
+    ]},
+    {c:"Work Experience",cr:65,note:"Logged in a real workplace, evidenced in your portfolio.",mods:[]}
+  ];
+  const QCTO_AI_SOFTWARE_DEVELOPER=[
+    {c:"Knowledge Modules",cr:86,note:"The theory, assessed per module.",mods:[
+      ["KM-01","Overview of Artificial Intelligence",2],
+      ["KM-02","Introduction to Mathematics and Statistics",10],
+      ["KM-03","Analytical Thinking and Problem Solving",3],
+      ["KM-04","Data, Databases and Data Visualisation",8],
+      ["KM-05","Computing Theory",8],
+      ["KM-06","Introduction to Artificial Intelligence, Machine Learning, Deep Learning",5],
+      ["KM-07","Artificial Intelligence",12],
+      ["KM-08","Machine Learning",16],
+      ["KM-09","Deep Learning",16],
+      ["KM-10","Introduction to Governance, Legislation and Ethics",1],
+      ["KM-11","Fundamentals of Design Thinking and Innovation",1],
+      ["KM-12","4IR and Future Skills",4]
+    ]},
+    {c:"Practical Modules",cr:63,note:"Applied AI work, done under supervision.",mods:[
+      ["PM-01","Mathematics and statistics for programming"],
+      ["PM-02","Problem definition, analytical thinking and decision making"],
+      ["PM-03","Access, analyse and visualise structured data using spreadsheets"],
+      ["PM-04","Use SQL to communicate with a database"],
+      ["PM-05","Build a simple AI solution using Python"],
+      ["PM-06","Use Python data scraping to populate a database table in SQL"],
+      ["PM-07","Use machine learning to build an AI solution in Python"],
+      ["PM-08","Use deep learning to build an AI neural network architecture in Python"],
+      ["PM-09","Use deep learning to build an AI neural network architecture in TensorFlow"],
+      ["PM-10","Function ethically and effectively as a member of a multidisciplinary team"],
+      ["PM-11","Participate in a design thinking for innovation workshop"]
+    ]},
+    {c:"Work Experience",cr:60,note:"Logged in a real workplace, evidenced in your portfolio.",mods:[]}
+  ];
   const QCTO_PROCUREMENT_OFFICER=[
     {c:"Knowledge Modules",cr:79,note:"The theory, assessed per module.",mods:[
       ["KM-01","Introduction to supply chain management",10],
@@ -485,6 +554,14 @@
        credits is not confirmed yet. shortCourse keeps the module list but drops
        every credit value, registered code, SAQA ID and NQF level from the page.
        Do not put any of those back until Kgomotso confirms the new route. */
+    "software-developer":{title:"Occupational Certificate: Software Developer",cat:"Technology",mode:"Online",level:"NQF 5",acc:"local",qid:"118707",credits:"220",code:"251201-005-00",qcto:QCTO_SOFTWARE_DEVELOPER,img:"images/course-ai-software-development.jpg",regOpen:true,partsLabel:"12 knowledge and 14 practical modules, plus work experience",
+      facts:[["NQF level","5"],["Credits","220"],["Notional hours","2,200"],["SAQA qualification ID","118707"],["Curriculum code","251201-005-00"],["Modules","12 knowledge · 14 practical"],["Work experience","65 credits"],["Certified by","External assessment (EISA)"]],
+      learn:["Use computers, desktop software and spreadsheets to communicate and report on data","Build software with HTML5, open-source frameworks and Python","Model systems in UML and query and present data","Work through the software development life cycle ethically and securely"],
+      lead:"The accredited software development qualification, registered on the NQF at Level 5 — 220 credits, SAQA ID 118707. It runs in three parts: twelve knowledge modules (66 credits), fourteen practical modules (89 credits) and work experience (65 credits) logged in a real workplace."},
+    "ai-software-developer":{title:"Occupational Certificate: AI Software Developer",cat:"Technology",mode:"Online",level:"NQF 4",acc:"local",qid:"118792",credits:"209",code:"251201-002-00",qcto:QCTO_AI_SOFTWARE_DEVELOPER,img:"images/course-ai-software-development.jpg",regOpen:true,partsLabel:"12 knowledge and 11 practical modules, plus work experience",
+      facts:[["NQF level","4"],["Credits","209"],["Notional hours","2,090"],["SAQA qualification ID","118792"],["Curriculum code","251201-002-00"],["Modules","12 knowledge · 11 practical"],["Work experience","60 credits"],["Certified by","External assessment (EISA)"]],
+      learn:["Apply mathematics, statistics and analytical thinking to programming problems","Work with data, SQL databases and visualisation","Build AI, machine learning and deep learning solutions in Python and TensorFlow","Work ethically in a multidisciplinary team"],
+      lead:"The accredited AI software development qualification, registered on the NQF at Level 4 — 209 credits, SAQA ID 118792. It runs in three parts: twelve knowledge modules (86 credits), eleven practical modules (63 credits) and work experience (60 credits) logged in a real workplace. Not to be confused with AI & Software Development, which is a short course."},
     "procurement-officer":{title:"Occupational Certificate: Procurement Officer",cat:"Procurement",mode:"Online",level:"NQF 5",acc:"local",qid:"111445",credits:"180",code:"332302-001-01-00",qcto:QCTO_PROCUREMENT_OFFICER,img:"images/course-procurement-officer-v6.jpg",regOpen:true,learn:["Develop and coordinate the implementation of operational schedules for procurement and supply","Manage procurement and supply relationships, negotiations and contracts","Monitor and measure procurement and supply performance","Work to the legislative, regulatory and organisational rules that govern sourcing"],lead:"The accredited procurement qualification, registered on the NQF at Level 5 — 180 credits, SAQA ID 111445. It runs in three parts: eight knowledge modules covering supply chain, sourcing, inventory, negotiation, contracts and performance; seven practical modules; and three workplace modules logged in a real procurement function. Not to be confused with the Procurement Skills course, which is a short course and is not accredited."},
     "new-venture-creation":{title:"New Venture Creation",cat:"Entrepreneurship",mode:"Online",level:"Short course",shortCourse:true,qcto:NVC_SKILLS_PROGRAMME_1,img:"images/course-new-venture-creation-v6.jpg",regOpen:true,partsLabel:"6 sections",facts:[["Course type","Short course"],["Accreditation","Not accredited"],["Format","Online"],["Sections","6"]],learnNote:"Six sections, one to each part of the learner guide, with a Workplace Guide of activities alongside.",modNote:"Each section is assessed. This is a short course and is not accredited, so it does not lead to a registered qualification.",certTitle:"A short course, not a qualification",certBody:"This course is not accredited. It carries no NQF level or credits, and finishing it does not award a registered qualification.",learn:["Apply innovative thinking, and use creative and lateral thinking tools to generate venture ideas","Research a venture idea and test whether it is viable — market, competition, risk and price","Describe what an entrepreneur is, and assess your own entrepreneurial profile honestly","Produce a business plan for a new venture, with the financial and marketing plans behind it","Design and implement an action plan: premises, operating systems, financial controls and insurance","Explain how the market works — demand, supply, price, money and the business cycle"],lead:"A short course in entrepreneurship: how to start and run a new venture. Six sections cover innovative thinking, researching an opportunity, what an entrepreneur is, the business plan and how the market works. This course is not accredited. Not to be confused with AI & New Venture Creation, a separate short course about AI."},
     /* The first thing in this catalogue that is a REGISTRATION, not a course.
@@ -757,7 +834,7 @@
          go straight to the account form, with the course already ticked. The
          rest still go to the registration form. Keep this list the same as
          LEARNER_SELF_ENROL_COURSES in lib/learner.php. */
-      enrol.href=['project-management','procurement-officer','new-venture-creation'].indexOf(getSlug())>-1
+      enrol.href=['project-management','procurement-officer','new-venture-creation','software-developer','ai-software-developer'].indexOf(getSlug())>-1
         ? 'signup?course='+encodeURIComponent(getSlug())
         : 'contact?course='+encodeURIComponent(c.title);
     }
@@ -925,7 +1002,7 @@
       '<div class="module'+(gi===0?' open':'')+'">'+
         '<button class="module-head"><span class="module-num">'+(gi+1)+'</span>'+
         /* A short course shows no credit values or registered codes. */
-        '<div class="mt"><h4>'+ESC(c.shortCourse?g.c.replace(/^Skills Programme 1 — /,''):g.c)+'</h4><div class="meta">'+g.mods.length+' modules · '+(c.shortCourse?'':g.cr+' credits · ')+ESC(g.note)+'</div></div>'+CHEV+'</button>'+
+        '<div class="mt"><h4>'+ESC(c.shortCourse?g.c.replace(/^Skills Programme 1 — /,''):g.c)+'</h4><div class="meta">'+(g.mods.length?g.mods.length+' modules · ':'')+(c.shortCourse?'':g.cr+' credits · ')+ESC(g.note)+'</div></div>'+CHEV+'</button>'+
         '<div class="module-body">'+ g.mods.map(m=>{
           /* The code column. An occupational certificate prints the registered
              module code, "121905000-KM-01". A unit-standard qualification has no
@@ -935,7 +1012,7 @@
           const inner=
             '<span class="lname">'+ESC(m[1])+'</span>'+
             '<span class="lmeta"><span class="ltag">'+ESC(tag)+'</span>'+
-            (c.shortCourse?'':'<span class="ldur">'+m[2]+' cr</span>')+'</span>';
+            (c.shortCourse||m[2]==null?'':'<span class="ldur">'+m[2]+' cr</span>')+'</span>';
           return built[m[0]]
             ? '<a class="lesson lesson-link" href="module?m='+m[0]+q+'">'+inner+'</a>'
             : '<div class="lesson" style="cursor:default">'+inner+'</div>';
