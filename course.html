@@ -515,6 +515,99 @@
     "ai-medicine-signal":{title:"AI in Medicine: Biomedical Signal Interpretation",cat:"Health & Medicine",mode:"Online · Self-paced",level:"Advanced",img:"images/course-ai-medicine-signal-v6.jpg",lead:"Learn about advances in interpreting biomedical signals and the use of machine learning and deep learning to aid analysis and diagnosis."}
   };
 
+  /* 10 Dec 2026: international courses matched to our QCTO qualifications. They are
+     hosted by their providers, so each page shows the provider's own headline (quoted),
+     a faithful summary, their published outline and their stated duration — never ours.
+     A learner registers with SPS here; the lessons themselves are on the provider's site. */
+  const COURSERA_COST="7-day free trial, then Coursera Plus · financial aid available";
+  const INTL={
+    "intl-google-pm":{title:"Google Project Management Certificate",cat:"Project Management",mode:"Online · self-paced",level:"Beginner level",img:"images/course-intl-google-pm-v5.jpg",
+      ext:{prov:"Google · Coursera",url:"https://www.coursera.org/professional-certificates/google-project-management",site:"Coursera"},
+      pathway:{href:"pm-pathway",lead:"Matched to our Project Manager qualification (SAQA 101869).",body:"Centenary puts the overlap at about half the course content — seven of the eleven knowledge modules. It carries no NQF credits on its own; credit is claimed through RPL and assessed by the provider.",cta:"How the two fit together"},
+      lead:"“Get on the fast track to a career in project management.” Google's self-paced programme teaches the practices and skills needed for an entry-level project management role, with over 140 hours of instruction and an applied learning project. No degree or experience is required.",
+      learn:["Gain an immersive understanding of the practices and skills needed to succeed in an entry-level project management role","Learn how to create effective project documentation and artifacts throughout the various phases of a project","Learn the foundations of Agile project management, with a focus on implementing Scrum events, building Scrum artifacts, and understanding Scrum roles","Practice strategic communication, problem-solving, and stakeholder management through real-world scenarios"],
+      modules:[{t:"Foundations of Project Management · 13 hours",lessons:["Project manager roles","The project life cycle","Organizational structure and culture"]},
+        {t:"Project Initiation: Starting a Successful Project · 15 hours",lessons:["Project charters","Stakeholder analysis","RACI charts","Project management tools"]},
+        {t:"Project Planning: Putting It All Together · 23 hours",lessons:["Project plans","Risk management plans","Budgets","Communication plans"]},
+        {t:"Project Execution: Running the Project · 25 hours",lessons:["Quality management","Data-informed storytelling","Team dynamics","Closing a project"]},
+        {t:"Agile Project Management · 20 hours",lessons:["Agile values and principles","Scrum pillars and events","Coaching Agile teams"]},
+        {t:"Capstone: Applying Project Management in the Real World · 41 hours",lessons:["Project charter","Quality standards","Stakeholder reports","Using AI to create a project charter"]},
+        {t:"Accelerate Your Job Search with AI · 6 hours",lessons:["Applications, résumés and interview preparation"]}],
+      facts:[["Provider","Google · Coursera"],["Duration","6 months at 10 hours a week"],["Level","Beginner level"],["Courses","7"],["Cost",COURSERA_COST]],
+      certTitle:"Shareable certificate from Google",certBody:"Issued by Google through Coursera when you complete the programme. It is internationally recognised, but it is not on the NQF."},
+    "intl-rice-epm":{title:"Engineering Project Management",cat:"Project Management",mode:"Online · self-paced",level:"Beginner level",img:"images/course-intl-rice-epm-v6.jpg",
+      ext:{prov:"Rice University · Coursera",url:"https://www.coursera.org/specializations/engineering-project-management",site:"Coursera"},
+      pathway:{href:"course?c=project-management",lead:"Matched to our Project Manager qualification (SAQA 101869).",body:"Supports knowledge modules KM-02 to KM-10 — integration, scope, time, cost, quality, team, communications, risk and procurement. No NQF credits on its own; any credit is through RPL.",cta:"See the qualification"},
+      lead:"“Master strategies and tools to more effectively and successfully manage projects.” An introduction to project management for engineers stepping into, or preparing for, their first leadership position — from the Rice Center of Engineering Leadership. Learners prepare the key Project Execution Plan documents from templates, on an engineering case study.",
+      learn:["Prepare a Project Charter and a Stakeholder Engagement Matrix","Write a Statement of Work and a Work Breakdown Structure","Build a Project Schedule and a Project Estimate","Prepare a Project Risk Matrix and a Cause and Effect Diagram","Calculate project progress using Earned Value"],
+      modules:[{t:"Engineering Project Management: Initiating and Planning · 20 hours",lessons:["Initiating a project plan","Managing stakeholders and relationships","Organizing the team","Project charter and business case (Net Present Value)"]},
+        {t:"Engineering Project Management: Scope, Time and Cost Management · 23 hours",lessons:["Project Scope Statement","WBS and WBS dictionary","Critical path schedule and Gantt chart","Cost estimate and Earned Value status","Change management"]},
+        {t:"Engineering Project Management: Risk, Quality, Teams, and Procurement · 15 hours",lessons:["Qualitative risk analysis","Cost of Quality","Team management","Procurement"]}],
+      facts:[["Provider","Rice University · Coursera"],["Duration","4 weeks at 10 hours a week"],["Level","Beginner level"],["Courses","3"],["Cost",COURSERA_COST]],
+      certTitle:"Career certificate from Rice University",certBody:"Issued through Coursera on completion. Rice notes the certificate track also earns PMI Professional Development Units. Not on the NQF, and no university credit."},
+    "intl-rutgers-scm":{title:"Supply Chain Management",cat:"Procurement",mode:"Online · self-paced",level:"Beginner level",img:"images/course-intl-rutgers-scm-v6.jpg",
+      ext:{prov:"Rutgers University · Coursera",url:"https://www.coursera.org/specializations/supply-chain-management",site:"Coursera"},
+      pathway:{href:"course?c=procurement-officer",lead:"Matched to our Procurement Officer qualification (SAQA 111445).",body:"Supports knowledge modules KM-01 (supply chain), KM-02 (demand execution), KM-03 (sourcing) and KM-06 (procurement operations). No NQF credits on its own; any credit is through RPL.",cta:"See the qualification"},
+      lead:"“Master the Fundamentals: Logistics, Operations, Planning, Sourcing, and Strategy.” Rutgers' introduction to supply chain management, for people starting a supply chain career, people working alongside supply chain teams, and anyone interested in how products, information and finances connect the global economy. Four core courses end in a capstone on a real-life business case.",
+      learn:["Logistics: transportation, warehousing and inventory, and designing logistics networks","Operations: Six Sigma process improvement and Lean principles","Planning: matching supply and demand, and forecasting","Sourcing: supplier selection, segmentation and relationships","Strategy: applying all four to a real-life business case"],
+      modules:[{t:"Supply Chain Logistics · 10 hours",lessons:["Transportation","Warehousing and inventory","Designing logistics networks"]},
+        {t:"Supply Chain Operations · 11 hours",lessons:["Six Sigma process improvement","Lean principles"]},
+        {t:"Supply Chain Planning · 14 hours",lessons:["Matching supply and demand","Forecasting techniques","Sales and Operations Planning"]},
+        {t:"Supply Chain Sourcing · 12 hours",lessons:["Supplier selection","Supplier segmentation","Supplier relationships"]},
+        {t:"Supply Chain Management Strategy · 16 hours",lessons:["Capstone: a real-life business case"]}],
+      facts:[["Provider","Rutgers University · Coursera"],["Duration","2 months at 10 hours a week"],["Level","Beginner level"],["Courses","5"],["Cost",COURSERA_COST]],
+      certTitle:"Career certificate from Rutgers University",certBody:"Issued through Coursera on completion. Not on the NQF, and no university credit."},
+    "intl-itcilo-buildproc":{title:"BuildProc: Project Procurement for Agricultural and Rural Development",cat:"Procurement",mode:"Online · self-guided",level:"Introductory",img:"images/course-intl-itcilo-buildproc-v6.jpg",
+      ext:{prov:"ITC-ILO, with IFAD",url:"https://www.itcilo.org/courses/buildproc",site:"ITC-ILO"},
+      pathway:{href:"course?c=procurement-officer",lead:"Matched to our Procurement Officer qualification (SAQA 111445).",body:"Supports knowledge modules KM-05 (negotiating and contracting) and KM-08 (contract management), and module KM-10 of the Project Manager qualification. South African contracting practice is taught by us.",cta:"See the qualification"},
+      lead:"“The BUILDPROC MOOC on Project Procurement for Agricultural and Rural Development is a self-guided course” giving basic, introductory knowledge of public procurement — for professionals working with procurement in IFAD-financed projects, and for anyone wanting an overview of procurement in projects financed by international financial institutions and donors.",
+      learn:["Main concepts of project procurement","Procurement methods and processes","Key concepts of sustainable public procurement","What is SECAP, the IFAD's Social, Environmental and Climate Assessment Procedures (SECAP)"],
+      modules:[{t:"Assess your previous knowledge level",lessons:["Starting knowledge check"]},
+        {t:"Complete the 3 sections with self-guided modules",lessons:["Project procurement: definition, actors, principles and framework","Procurement methods, bidding and evaluation, and contract management","Sustainable procurement","SECAP"]},
+        {t:"Get your access to the takeaways libraries",lessons:["Training material and a takeaways library for each section"]},
+        {t:"Pass the final test",lessons:["Certificate of Participation"]}],
+      facts:[["Provider","ITC-ILO, with IFAD"],["Duration","Self-guided — not stated by the provider"],["Languages","English, French, Spanish, Portuguese, Arabic"],["Cost","Free"]],
+      certTitle:"Certificate of Participation",certBody:"Awarded by ITC-ILO when you pass the final test. Not on the NQF."},
+    "intl-cs50x":{title:"CS50x: Introduction to Computer Science",cat:"Computer Science",mode:"Online · self-paced",level:"Introductory",img:"images/course-intl-cs50x-v6.jpg",
+      ext:{prov:"Harvard University · edX",url:"https://cs50.harvard.edu/x/",site:"CS50"},
+      pathway:{href:"programmes",lead:"Matched to our Software Developer qualification (SAQA 118707).",body:"Supports knowledge modules KM-04, KM-05, KM-08 and KM-09, and Computing Theory (KM-05) in the AI Software Developer. No NQF credits on its own; any credit is through RPL.",cta:"See the qualifications"},
+      lead:"“This is CS50, Harvard University's introduction to the intellectual enterprises of computer science” and the art of programming, for students with or without prior programming experience. It teaches problem solving with and without code — starting in C, then Python, SQL, HTML, CSS and JavaScript — and ends with a final project of your own.",
+      learn:["A broad and robust understanding of computer science and programming","How to think algorithmically and solve programming problems efficiently","Concepts like abstraction, algorithms, data structures, encapsulation, resource management, security, software engineering, and web development","Familiarity in a number of languages, including C, Python, SQL, and JavaScript plus CSS and HTML","How to engage with a vibrant community of like-minded learners from all levels of experience","How to develop and present a final programming project to your peers"],
+      modules:[["Week 0","Scratch"],["Week 1","C"],["Week 2","Arrays"],["Week 3","Algorithms"],["Week 4","Memory"],["Week 5","Data Structures"],["Week 6","Python"],["Week 7","SQL"],["","Artificial Intelligence"],["Week 8","HTML, CSS, JavaScript"],["Week 9","Flask"],["Week 10","The End"],["","Final Project"]].map(w=>({t:(w[0]?w[0]+" · ":"")+w[1],lessons:[w[1]==="Final Project"?"Your own programming project":"Lecture"]})),
+      facts:[["Provider","Harvard University · edX"],["Duration","12 weeks, 6–18 hours per week"],["Level","Introductory · no prerequisites"],["Cost","Free via OpenCourseWare · verified certificate paid on edX"]],
+      certTitle:"Certificate from Harvard on edX",certBody:"The course is free to take. A verified certificate is available through edX for a fee. Not on the NQF."},
+    "intl-freecodecamp":{title:"Responsive Web Design Certification",cat:"Computer Science",mode:"Online · self-paced",level:"Beginner",img:"images/course-intl-freecodecamp-v7.jpg",
+      ext:{prov:"freeCodeCamp",url:"https://www.freecodecamp.org/learn/",site:"freeCodeCamp"},
+      pathway:{href:"programmes",lead:"Matched to our Software Developer qualification (SAQA 118707).",body:"Supports knowledge module KM-06 (software development with HTML5, open-source frameworks and libraries). No NQF credits on its own; any credit is through RPL.",cta:"See the qualifications"},
+      lead:"freeCodeCamp's free, project-based certification in building web pages that work on every screen size: semantic HTML, forms, accessibility, CSS Flexbox, responsive design and CSS Grid. You earn it by building the required certification projects and passing their tests.",
+      learn:["Semantic HTML","Working with forms","The importance of accessibility","CSS Flexbox","Responsive design","CSS Grid"],
+      modules:[{t:"Lessons and workshops",lessons:["Semantic HTML","Forms","Accessibility","CSS Flexbox","Responsive design","CSS Grid"]},
+        {t:"Certification projects",lessons:["5 required projects, each with a test suite to pass"]},
+        {t:"Certification exam",lessons:["50-question exam"]}],
+      facts:[["Provider","freeCodeCamp"],["Duration","Approximately 300 hours"],["Level","Beginner"],["Cost","Free"]],
+      certTitle:"Free freeCodeCamp certification",certBody:"Free once you complete the required projects. Not on the NQF."},
+    "intl-cs50-ai":{title:"CS50 AI: Introduction to AI with Python",cat:"Computer Science",mode:"Online · self-paced",level:"Introductory",img:"images/course-intl-cs50-ai-v6.jpg",
+      ext:{prov:"Harvard University · edX",url:"https://cs50.harvard.edu/ai/",site:"CS50"},
+      pathway:{href:"programmes",lead:"Matched to our AI Software Developer qualification (SAQA 118792).",body:"Supports knowledge modules KM-06, KM-07 and KM-09 — AI, machine learning and neural networks. No NQF credits on its own; any credit is through RPL.",cta:"See the qualifications"},
+      lead:"“This course explores the concepts and algorithms at the foundation of modern artificial intelligence,” from game-playing engines to handwriting recognition and machine translation. Hands-on Python projects cover graph search, classification, optimization, machine learning and large language models, so that by the end you can design intelligent systems of your own.",
+      learn:["Graph search algorithms","Adversarial search","Knowledge representation","Logical inference","Probability theory","Bayesian networks","Markov models","Constraint satisfaction","Machine learning","Reinforcement learning","Neural networks","Natural language processing"],
+      modules:[["Week 0","Search"],["Week 1","Knowledge"],["Week 2","Uncertainty"],["Week 3","Optimization"],["Week 4","Learning"],["Week 5","Neural Networks"],["Week 6","Language"]].map(w=>({t:w[0]+" · "+w[1],lessons:["Lecture","Project"]})),
+      facts:[["Provider","Harvard University · edX"],["Duration","7 weeks, 10–30 hours per week"],["Level","Introductory"],["Prerequisites","CS50x or prior programming experience in Python"],["Cost","Free via OpenCourseWare · verified certificate paid on edX"]],
+      certTitle:"Certificate from Harvard on edX",certBody:"The course is free to take. A verified certificate is available through edX for a fee. Not on the NQF."},
+    "intl-google-mlcc":{title:"Machine Learning Crash Course",cat:"Computer Science",mode:"Online · self-paced",level:"Introductory",img:"images/course-intl-google-mlcc-v6.jpg",
+      ext:{prov:"Google for Developers",url:"https://developers.google.com/machine-learning/crash-course",site:"Google"},
+      pathway:{href:"programmes",lead:"Matched to our AI Software Developer qualification (SAQA 118792).",body:"Supports knowledge modules KM-06 and KM-08 (machine learning). No NQF credits on its own; any credit is through RPL.",cta:"See the qualifications"},
+      lead:"“Google's fast-paced, practical introduction to machine learning,” taught through animated videos, interactive visualizations and hands-on practice exercises. Each module stands on its own: experienced learners can skip to the topics they need, and newcomers are advised to follow the order.",
+      learn:["The fundamentals of building regression and classification models","Techniques and best practices for working with machine learning data","Advanced model architectures: neural networks, embeddings and large language models","What matters when building and deploying ML in the real world, including fairness"],
+      modules:[{t:"ML Models",lessons:["Linear Regression","Logistic Regression","Classification"]},
+        {t:"Data",lessons:["Working with Numerical Data","Working with Categorical Data","Datasets, Generalization, and Overfitting"]},
+        {t:"Advanced ML models",lessons:["Neural Networks","Embeddings","Intro to Large Language Models"]},
+        {t:"Real-world ML",lessons:["Production ML Systems","AutoML","ML Fairness"]}],
+      facts:[["Provider","Google for Developers"],["Duration","Not stated by Google"],["Level","Introductory"],["Cost","Free · no sign-up needed"]],
+      certTitle:"No certificate",certBody:"Google does not state a certificate for this course. Tell HR when you finish so it reaches your record."}
+  };
+  for(const k in INTL){ COURSES[k]=Object.assign({mode:"Online",acc:"intl",regOpen:true,partsLabel:"The course outline"},INTL[k]); }
+
   // attach each module's bespoke curriculum
   const MODMAP={"ai-tools-productivity":MOD_TOOLS,"responsible-ai":MOD_RESP,"ai-leaders":MOD_LEAD,"new-venture":MOD_VENTURE,"deploying-tinyml":MOD_DEPLOY_TML,"fundamentals-tinyml":MOD_FUND_TML,"ai-strategy":MOD_STRATEGY,"ai-medicine-foundations":MOD_MED_FOUND,"ai-ethics-business":MOD_ETHICS_BIZ,"ai-in-action":MOD_IN_ACTION,"cybersecurity":MOD_CYBER,"ai-medicine-nlp":MOD_MED_NLP,"cs-for-lawyers":MOD_CS_LAW,"ai-essentials-business":MOD_ESS_BIZ,"agentic-ai":MOD_AGENTIC,"competing-age-ai":MOD_COMPETING,"leadership-emerging-tech":MOD_LEAD_EMERG,"ai-medicine-signal":MOD_MED_SIGNAL};
   for(const k in MODMAP){ if(COURSES[k]) COURSES[k].modules=MODMAP[k]; }
@@ -548,7 +641,7 @@
        2026 — true of both qualifications then on the site, and wrong the
        moment a third arrived at Level 4. */
     if(c.acc==="local")tags.push('<span class="accred">Locally accredited · '+ESC(c.level)+'</span>');
-    if(c.acc==="intl")tags.push('<span class="accred">Internationally accredited</span>');
+    if(c.acc==="intl")tags.push('<span class="accred">Internationally recognised</span>');
     tags.push('<span>'+ESC(c.cat)+'</span>','<span>'+ESC(c.mode)+'</span>','<span>'+ESC(c.level)+'</span>');
     if(c.shortCourse)tags.push('<span>Not accredited</span>');
     if(c.avail)tags.push('<span>'+ESC(c.avail)+'</span>');
@@ -614,7 +707,11 @@
         ' <a href="'+c.plan.href+'">'+ESC(c.plan.cta)+'</a></div>'
       : '';
 
-    document.getElementById('c-rpl').innerHTML = draftNote + rplNote + pathNote + planNote;
+    /* An international course: say whose words these are. */
+    const srcNote = c.ext
+      ? '<div class="c-rplnote"><strong>From the official course page.</strong> The description, outline and duration are as published by '+ESC(c.ext.prov)+'. Register with SPS and we enrol you and track your progress; the lessons are on '+ESC(c.ext.site)+'. <a href="'+c.ext.url+'" target="_blank" rel="noopener noreferrer">See the official page ↗</a></div>'
+      : '';
+    document.getElementById('c-rpl').innerHTML = draftNote + rplNote + pathNote + planNote + srcNote;
 
     /* A locked course still renders — people arrive on bookmarks and on the
        legacy /ai-fundamentals redirect — but it must not offer enrolment. The
@@ -665,6 +762,17 @@
         : 'contact?course='+encodeURIComponent(c.title);
     }
 
+    if(c.ext){
+      const a=document.createElement('a'); a.className='btn btn-ghost'; a.href=c.ext.url; a.target='_blank'; a.rel='noopener noreferrer';
+      a.textContent='Open on '+c.ext.site+' ↗'; document.getElementById('c-enrol').after(a);
+      document.getElementById('c-fac-name').textContent='Taught by '+c.ext.prov;
+      document.getElementById('c-fac-role').textContent='International course · registered and tracked by SPS Academy';
+      document.getElementById('c-fac-bio').textContent='The lessons, exercises and certificate come from '+c.ext.prov+'. SPS registers you, follows your progress, and records the certificate when you finish.';
+      const cs=document.getElementById('c-certcard'); const cp=cs&&cs.closest('section')?cs.closest('section').querySelector('.sec-head p'):null;
+      if(cp) cp.textContent='The certificate comes from '+c.ext.prov+', not from SPS. Tell us when you finish and we record it on your learner profile.';
+      const eb=document.querySelector('.enrol-band p'); if(eb) eb.textContent='Register with SPS and we will enrol you, follow your progress and record your certificate when you finish.';
+      const eba=document.querySelector('.enrol-band a'); if(eba){ eba.textContent='Register Now'; eba.href='contact?course='+encodeURIComponent(c.title); }
+    }
     // hero video
     document.getElementById('c-herobox').innerHTML=
       '<button class="videobox videoplay" data-src="SAMPLE" data-title="'+ESC(c.title)+' — Introduction" style="background-image:url(\''+img(c.img,900)+'\')">'+
@@ -725,7 +833,7 @@
        A `steps` course takes the same exits, and for a stronger reason: it is
        not assessed by anybody here. There is no sample lesson to show and no
        certificate at the end of it, so neither block may render its default. */
-    if(c.qcto||c.steps){
+    if(c.qcto||c.steps||c.ext){
       document.getElementById('c-gallery-sec').hidden=true;
       if(c.steps){
         /* There is no course pack, and five placeholder PDFs titled "Course
@@ -755,7 +863,7 @@
          replace any of them, because a unit-standard qualification has no
          practicals, no workplace modules and no EISA — and telling a learner
          otherwise is not a wording problem, it is the wrong assessment route. */
-      document.getElementById('c-learnnote').textContent=c.learnNote||(c.steps?'':
+      document.getElementById('c-learnnote').textContent=c.learnNote||(c.ext?'In '+c.ext.prov+'\'s own words, from the official course page.':c.steps?'':
         'Knowledge modules build the theory, practicals apply it, and the workplace modules are logged on real projects — the three together are what the qualification assesses.');
       const cert=document.getElementById('c-certcard');
       cert.querySelector('h4').textContent=c.certTitle||'Nationally recognised certificate';
@@ -765,7 +873,7 @@
          exactly the claim this course must not make. */
       const dl=cert.querySelector('.dl');
       if(c.qid){dl.textContent='SAQA ID '+c.qid;}else{dl.remove();}
-      document.getElementById('c-modnote').textContent=c.modNote||(c.steps?'':
+      document.getElementById('c-modnote').textContent=c.modNote||(c.ext?'The outline as '+c.ext.prov+' publishes it. Click a part to see what it covers.':c.steps?'':
         'Each module is assessed in its own right. The qualification itself is awarded only after the External Integrated Summative Assessment set by the QCTO.');
       return bind();
     }

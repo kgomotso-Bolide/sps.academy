@@ -220,13 +220,15 @@
     if(c.dataset.locked) return;   // locked by locks.js — don't link it out either
     var url=c.dataset.href, h=c.querySelector('h4');
     if(h&&!h.querySelector('a')){
-      h.innerHTML='<a href="'+url+'" target="_blank" rel="noopener noreferrer" '+
+      /* 10 Dec 2026: a card may point at our own course page (course?c=intl-...) — same tab. */
+      var ext=/^https?:/.test(url);
+      h.innerHTML='<a href="'+url+'"'+(ext?' target="_blank" rel="noopener noreferrer"':'')+' '+
         'style="color:inherit">'+h.innerHTML+'</a>';
     }
     c.style.cursor='pointer';
     c.addEventListener('click',function(e){
       if(e.target.closest('a,button')) return;   // let the link and the badge do their own thing
-      window.open(url,'_blank','noopener');
+      if(/^https?:/.test(url)) window.open(url,'_blank','noopener'); else location.href=url;
     });
   });
 })();
